@@ -1,0 +1,1 @@
+Pyodide None (Python 3.14.2), trimmed to: ['joblib', 'micropip', 'narwhals', 'numpy', 'packaging', 'pandas', 'python-dateutil', 'pytz', 'scikit-learn', 'scipy', 'six', 'threadpoolctl']
