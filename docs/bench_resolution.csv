@@ -1,0 +1,241 @@
+scenario,encoding,rep,true_qtl,called,tp,fp,err_cM,cover_lod,cover_bayes,width_lod,width_bayes
+RIL n=100 (one family),founder,0,2,2,2,0,0.25,1.0,1.0,4.0,3.75
+RIL n=100 (one family),snp,0,2,2,2,0,0.25,1.0,1.0,4.0,3.75
+RIL n=100 (one family),founder,1,2,2,2,0,0.5,1.0,1.0,8.75,31.5
+RIL n=100 (one family),snp,1,2,2,2,0,0.5,1.0,1.0,8.75,31.5
+RIL n=100 (one family),founder,2,2,2,2,0,0.5,1.0,1.0,1.5,1.25
+RIL n=100 (one family),snp,2,2,2,2,0,0.5,1.0,1.0,1.5,1.25
+RIL n=100 (one family),founder,3,2,2,2,0,0.5,1.0,1.0,2.75,3.0
+RIL n=100 (one family),snp,3,2,2,2,0,0.5,1.0,1.0,2.75,3.0
+RIL n=100 (one family),founder,4,2,2,2,0,3.75,0.5,0.5,3.0,2.5
+RIL n=100 (one family),snp,4,2,2,2,0,3.75,0.5,0.5,3.0,2.5
+RIL n=100 (one family),founder,5,2,2,2,0,0.5,1.0,1.0,3.5,5.5
+RIL n=100 (one family),snp,5,2,2,2,0,0.5,1.0,1.0,3.5,5.5
+RIL n=100 (one family),founder,6,2,2,2,0,1.0,1.0,1.0,7.75,9.5
+RIL n=100 (one family),snp,6,2,2,2,0,1.0,1.0,1.0,7.75,9.5
+RIL n=100 (one family),founder,7,2,2,2,0,0.25,1.0,1.0,1.25,1.25
+RIL n=100 (one family),snp,7,2,2,2,0,0.25,1.0,1.0,1.25,1.25
+RIL n=100 (one family),founder,8,2,2,2,0,0.75,1.0,1.0,3.5,3.0
+RIL n=100 (one family),snp,8,2,2,2,0,0.75,1.0,1.0,3.5,3.0
+RIL n=100 (one family),founder,9,2,2,2,0,1.5,1.0,1.0,2.5,2.0
+RIL n=100 (one family),snp,9,2,2,2,0,1.5,1.0,1.0,2.5,2.0
+RIL n=100 (one family),founder,10,2,2,2,0,0.5,1.0,1.0,5.25,6.0
+RIL n=100 (one family),snp,10,2,2,2,0,0.5,1.0,1.0,5.25,6.0
+RIL n=100 (one family),founder,11,2,2,2,0,0.25,1.0,1.0,4.0,4.75
+RIL n=100 (one family),snp,11,2,2,2,0,0.25,1.0,1.0,4.0,4.75
+RIL n=100 (one family),founder,12,2,2,2,0,2.75,1.0,1.0,6.25,5.5
+RIL n=100 (one family),snp,12,2,2,2,0,2.75,1.0,1.0,6.25,5.5
+RIL n=100 (one family),founder,13,2,2,2,0,0.5,1.0,1.0,5.25,5.0
+RIL n=100 (one family),snp,13,2,2,2,0,0.5,1.0,1.0,5.25,5.0
+RIL n=100 (one family),founder,14,2,2,2,0,0.75,1.0,1.0,6.5,5.5
+RIL n=100 (one family),snp,14,2,2,2,0,0.75,1.0,1.0,6.5,5.5
+RIL n=100 (one family),founder,15,2,2,2,0,0.5,1.0,1.0,3.0,2.75
+RIL n=100 (one family),snp,15,2,2,2,0,0.5,1.0,1.0,3.0,2.75
+RIL n=100 (one family),founder,16,2,2,2,0,0.5,1.0,1.0,0.75,0.75
+RIL n=100 (one family),snp,16,2,2,2,0,0.5,1.0,1.0,0.75,0.75
+RIL n=100 (one family),founder,17,2,2,2,0,0.5,1.0,1.0,7.25,7.5
+RIL n=100 (one family),snp,17,2,2,2,0,0.5,1.0,1.0,7.25,7.5
+RIL n=100 (one family),founder,18,2,3,2,1,0.25,1.0,1.0,8.0,9.0
+RIL n=100 (one family),snp,18,2,3,2,1,0.25,1.0,1.0,8.0,9.0
+RIL n=100 (one family),founder,19,2,2,2,0,0.25,1.0,1.0,2.5,2.25
+RIL n=100 (one family),snp,19,2,2,2,0,0.25,1.0,1.0,2.5,2.25
+RIL n=500 (one family),founder,0,2,2,2,0,0.0,1.0,1.0,0.75,0.5
+RIL n=500 (one family),snp,0,2,2,2,0,0.0,1.0,1.0,0.75,0.5
+RIL n=500 (one family),founder,1,2,2,2,0,0.0,1.0,1.0,1.0,0.5
+RIL n=500 (one family),snp,1,2,2,2,0,0.0,1.0,1.0,1.0,0.5
+RIL n=500 (one family),founder,2,2,2,2,0,0.25,1.0,1.0,0.5,0.5
+RIL n=500 (one family),snp,2,2,2,2,0,0.25,1.0,1.0,0.5,0.5
+RIL n=500 (one family),founder,3,2,2,2,0,0.0,1.0,1.0,0.75,1.25
+RIL n=500 (one family),snp,3,2,2,2,0,0.0,1.0,1.0,0.75,1.25
+RIL n=500 (one family),founder,4,2,2,2,0,0.0,1.0,1.0,0.0,0.25
+RIL n=500 (one family),snp,4,2,2,2,0,0.0,1.0,1.0,0.0,0.25
+RIL n=500 (one family),founder,5,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+RIL n=500 (one family),snp,5,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+RIL n=500 (one family),founder,6,2,2,2,0,0.0,1.0,1.0,0.5,0.25
+RIL n=500 (one family),snp,6,2,2,2,0,0.0,1.0,1.0,0.5,0.25
+RIL n=500 (one family),founder,7,2,2,2,0,0.0,1.0,1.0,0.25,0.25
+RIL n=500 (one family),snp,7,2,2,2,0,0.0,1.0,1.0,0.25,0.25
+RIL n=500 (one family),founder,8,2,2,2,0,0.25,1.0,1.0,0.75,0.75
+RIL n=500 (one family),snp,8,2,2,2,0,0.25,1.0,1.0,0.75,0.75
+RIL n=500 (one family),founder,9,2,2,2,0,0.0,1.0,1.0,1.0,0.75
+RIL n=500 (one family),snp,9,2,2,2,0,0.0,1.0,1.0,1.0,0.75
+RIL n=500 (one family),founder,10,2,2,2,0,0.0,1.0,1.0,0.25,0.25
+RIL n=500 (one family),snp,10,2,2,2,0,0.0,1.0,1.0,0.25,0.25
+RIL n=500 (one family),founder,11,2,2,2,0,0.0,1.0,1.0,0.5,0.5
+RIL n=500 (one family),snp,11,2,2,2,0,0.0,1.0,1.0,0.5,0.5
+RIL n=500 (one family),founder,12,2,2,2,0,0.0,1.0,1.0,0.25,0.0
+RIL n=500 (one family),snp,12,2,2,2,0,0.0,1.0,1.0,0.25,0.0
+RIL n=500 (one family),founder,13,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+RIL n=500 (one family),snp,13,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+RIL n=500 (one family),founder,14,2,2,2,0,0.0,1.0,1.0,0.25,0.25
+RIL n=500 (one family),snp,14,2,2,2,0,0.0,1.0,1.0,0.25,0.25
+RIL n=500 (one family),founder,15,2,2,2,0,0.0,1.0,1.0,0.5,0.5
+RIL n=500 (one family),snp,15,2,2,2,0,0.0,1.0,1.0,0.5,0.5
+RIL n=500 (one family),founder,16,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+RIL n=500 (one family),snp,16,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+RIL n=500 (one family),founder,17,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+RIL n=500 (one family),snp,17,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+RIL n=500 (one family),founder,18,2,2,2,0,0.25,1.0,1.0,1.25,1.25
+RIL n=500 (one family),snp,18,2,2,2,0,0.25,1.0,1.0,1.25,1.25
+RIL n=500 (one family),founder,19,2,2,2,0,0.0,1.0,1.0,0.25,0.75
+RIL n=500 (one family),snp,19,2,2,2,0,0.0,1.0,1.0,0.25,0.75
+"NAM 5x100, shared QTL allele",founder,0,2,2,2,0,0.0,1.0,1.0,0.75,0.5
+"NAM 5x100, shared QTL allele",snp,0,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, shared QTL allele",founder,1,2,2,2,0,0.0,1.0,1.0,1.0,0.75
+"NAM 5x100, shared QTL allele",snp,1,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, shared QTL allele",founder,2,2,3,2,1,0.25,1.0,1.0,0.25,0.25
+"NAM 5x100, shared QTL allele",snp,2,2,3,2,1,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, shared QTL allele",founder,3,2,2,2,0,0.25,1.0,1.0,0.75,0.75
+"NAM 5x100, shared QTL allele",snp,3,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, shared QTL allele",founder,4,2,3,2,1,0.5,0.5,0.5,0.5,0.5
+"NAM 5x100, shared QTL allele",snp,4,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, shared QTL allele",founder,5,2,2,2,0,0.0,1.0,1.0,1.5,1.25
+"NAM 5x100, shared QTL allele",snp,5,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, shared QTL allele",founder,6,2,2,2,0,0.0,1.0,1.0,0.75,0.25
+"NAM 5x100, shared QTL allele",snp,6,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, shared QTL allele",founder,7,2,2,2,0,0.0,1.0,1.0,0.25,0.25
+"NAM 5x100, shared QTL allele",snp,7,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, shared QTL allele",founder,8,2,2,2,0,0.0,1.0,1.0,0.5,0.5
+"NAM 5x100, shared QTL allele",snp,8,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, shared QTL allele",founder,9,2,2,2,0,0.25,0.5,0.5,0.5,0.5
+"NAM 5x100, shared QTL allele",snp,9,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, shared QTL allele",founder,10,2,3,2,1,0.0,1.0,1.0,0.75,0.5
+"NAM 5x100, shared QTL allele",snp,10,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, shared QTL allele",founder,11,2,3,2,1,0.0,1.0,1.0,0.75,0.75
+"NAM 5x100, shared QTL allele",snp,11,2,3,2,1,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, shared QTL allele",founder,12,2,2,2,0,0.0,1.0,1.0,0.5,0.5
+"NAM 5x100, shared QTL allele",snp,12,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, shared QTL allele",founder,13,2,2,2,0,0.5,1.0,1.0,2.0,1.75
+"NAM 5x100, shared QTL allele",snp,13,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, shared QTL allele",founder,14,2,2,2,0,0.25,1.0,1.0,1.25,1.25
+"NAM 5x100, shared QTL allele",snp,14,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, shared QTL allele",founder,15,2,2,2,0,0.0,1.0,1.0,1.25,1.0
+"NAM 5x100, shared QTL allele",snp,15,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, shared QTL allele",founder,16,2,2,2,0,0.25,1.0,1.0,1.0,1.0
+"NAM 5x100, shared QTL allele",snp,16,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, shared QTL allele",founder,17,2,2,2,0,0.0,1.0,1.0,0.75,0.5
+"NAM 5x100, shared QTL allele",snp,17,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, shared QTL allele",founder,18,2,2,2,0,0.0,1.0,1.0,0.75,0.75
+"NAM 5x100, shared QTL allele",snp,18,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, shared QTL allele",founder,19,2,2,2,0,0.5,1.0,1.0,0.75,0.75
+"NAM 5x100, shared QTL allele",snp,19,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, donor-specific allele",founder,0,2,2,2,0,1.0,1.0,1.0,4.5,4.25
+"NAM 5x100, donor-specific allele",snp,0,2,2,2,0,0.0,1.0,1.0,0.25,1.5
+"NAM 5x100, donor-specific allele",founder,1,2,2,2,0,0.25,1.0,1.0,4.75,3.25
+"NAM 5x100, donor-specific allele",snp,1,2,2,2,0,0.0,1.0,1.0,0.5,0.5
+"NAM 5x100, donor-specific allele",founder,2,2,2,2,0,0.5,1.0,1.0,5.25,5.0
+"NAM 5x100, donor-specific allele",snp,2,2,3,2,1,0.0,1.0,1.0,0.0,2.5
+"NAM 5x100, donor-specific allele",founder,3,2,2,2,0,0.5,1.0,1.0,2.75,2.5
+"NAM 5x100, donor-specific allele",snp,3,2,2,2,0,0.25,1.0,1.0,0.25,1.25
+"NAM 5x100, donor-specific allele",founder,4,2,2,2,0,0.25,1.0,1.0,3.0,2.25
+"NAM 5x100, donor-specific allele",snp,4,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, donor-specific allele",founder,5,2,2,2,0,1.0,1.0,1.0,3.0,2.75
+"NAM 5x100, donor-specific allele",snp,5,2,2,2,0,1.25,0.5,1.0,0.0,5.5
+"NAM 5x100, donor-specific allele",founder,6,2,2,2,0,0.25,1.0,1.0,3.5,3.0
+"NAM 5x100, donor-specific allele",snp,6,2,2,2,0,0.0,1.0,1.0,0.0,2.5
+"NAM 5x100, donor-specific allele",founder,7,2,3,2,1,0.25,1.0,1.0,3.0,4.25
+"NAM 5x100, donor-specific allele",snp,7,2,3,2,1,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, donor-specific allele",founder,8,2,2,2,0,1.25,1.0,1.0,4.5,3.25
+"NAM 5x100, donor-specific allele",snp,8,2,2,2,0,0.0,1.0,1.0,0.0,16.5
+"NAM 5x100, donor-specific allele",founder,9,2,2,2,0,0.25,1.0,1.0,4.25,3.25
+"NAM 5x100, donor-specific allele",snp,9,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, donor-specific allele",founder,10,2,2,2,0,0.5,0.5,0.5,3.0,3.25
+"NAM 5x100, donor-specific allele",snp,10,2,2,2,0,0.0,1.0,1.0,0.0,0.75
+"NAM 5x100, donor-specific allele",founder,11,2,2,2,0,0.25,1.0,1.0,5.75,6.0
+"NAM 5x100, donor-specific allele",snp,11,2,2,2,0,0.0,1.0,1.0,0.0,2.75
+"NAM 5x100, donor-specific allele",founder,12,2,2,2,0,0.75,0.5,0.5,1.5,1.25
+"NAM 5x100, donor-specific allele",snp,12,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, donor-specific allele",founder,13,2,2,2,0,0.75,1.0,1.0,3.0,2.5
+"NAM 5x100, donor-specific allele",snp,13,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, donor-specific allele",founder,14,2,2,2,0,0.25,1.0,1.0,3.25,3.75
+"NAM 5x100, donor-specific allele",snp,14,2,2,2,0,0.0,1.0,1.0,0.25,0.75
+"NAM 5x100, donor-specific allele",founder,15,2,2,2,0,0.5,1.0,1.0,2.75,6.75
+"NAM 5x100, donor-specific allele",snp,15,2,2,2,0,0.0,1.0,1.0,0.25,4.25
+"NAM 5x100, donor-specific allele",founder,16,2,2,2,0,0.5,1.0,1.0,2.5,2.25
+"NAM 5x100, donor-specific allele",snp,16,2,2,2,0,0.0,1.0,1.0,0.0,4.75
+"NAM 5x100, donor-specific allele",founder,17,2,2,2,0,0.75,1.0,1.0,3.0,2.5
+"NAM 5x100, donor-specific allele",snp,17,2,2,2,0,0.0,1.0,1.0,0.0,1.25
+"NAM 5x100, donor-specific allele",founder,18,2,2,2,0,3.75,0.5,0.5,6.0,4.5
+"NAM 5x100, donor-specific allele",snp,18,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+"NAM 5x100, donor-specific allele",founder,19,2,2,2,0,1.0,1.0,1.0,6.25,5.0
+"NAM 5x100, donor-specific allele",snp,19,2,2,2,0,1.75,0.5,1.0,0.0,2.25
+MAGIC n=500 (4 bp/100cM),founder,0,2,2,2,0,0.25,1.0,1.0,1.0,1.0
+MAGIC n=500 (4 bp/100cM),snp,0,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (4 bp/100cM),founder,1,2,2,2,0,0.75,1.0,0.5,1.25,0.75
+MAGIC n=500 (4 bp/100cM),snp,1,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (4 bp/100cM),founder,2,2,2,2,0,0.5,1.0,1.0,1.0,0.75
+MAGIC n=500 (4 bp/100cM),snp,2,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (4 bp/100cM),founder,3,2,2,2,0,0.0,1.0,1.0,1.25,1.0
+MAGIC n=500 (4 bp/100cM),snp,3,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (4 bp/100cM),founder,4,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (4 bp/100cM),snp,4,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (4 bp/100cM),founder,5,2,2,2,0,0.25,1.0,1.0,0.75,0.5
+MAGIC n=500 (4 bp/100cM),snp,5,2,3,2,1,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (4 bp/100cM),founder,6,2,2,2,0,0.5,1.0,1.0,1.0,1.0
+MAGIC n=500 (4 bp/100cM),snp,6,2,3,2,1,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (4 bp/100cM),founder,7,2,2,2,0,0.25,1.0,1.0,1.5,1.0
+MAGIC n=500 (4 bp/100cM),snp,7,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (4 bp/100cM),founder,8,2,2,2,0,0.25,1.0,1.0,0.5,0.5
+MAGIC n=500 (4 bp/100cM),snp,8,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (4 bp/100cM),founder,9,2,2,2,0,0.0,1.0,1.0,0.25,0.25
+MAGIC n=500 (4 bp/100cM),snp,9,2,3,2,1,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (4 bp/100cM),founder,10,2,2,2,0,0.0,1.0,1.0,0.25,0.25
+MAGIC n=500 (4 bp/100cM),snp,10,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (4 bp/100cM),founder,11,2,2,2,0,0.0,1.0,1.0,0.5,0.5
+MAGIC n=500 (4 bp/100cM),snp,11,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (4 bp/100cM),founder,12,2,2,2,0,0.0,1.0,1.0,1.0,1.0
+MAGIC n=500 (4 bp/100cM),snp,12,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (4 bp/100cM),founder,13,2,2,2,0,0.25,1.0,1.0,1.0,0.75
+MAGIC n=500 (4 bp/100cM),snp,13,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (4 bp/100cM),founder,14,2,2,2,0,0.0,1.0,1.0,1.0,0.75
+MAGIC n=500 (4 bp/100cM),snp,14,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (4 bp/100cM),founder,15,2,2,2,0,0.0,1.0,1.0,0.5,0.5
+MAGIC n=500 (4 bp/100cM),snp,15,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (4 bp/100cM),founder,16,2,2,2,0,0.0,1.0,1.0,1.25,1.25
+MAGIC n=500 (4 bp/100cM),snp,16,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (4 bp/100cM),founder,17,2,2,2,0,0.25,1.0,1.0,0.75,0.75
+MAGIC n=500 (4 bp/100cM),snp,17,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (4 bp/100cM),founder,18,2,2,2,0,0.0,1.0,1.0,0.5,0.5
+MAGIC n=500 (4 bp/100cM),snp,18,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (4 bp/100cM),founder,19,2,3,2,1,0.0,1.0,1.0,0.75,0.75
+MAGIC n=500 (4 bp/100cM),snp,19,2,3,2,1,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),founder,0,2,2,2,0,0.0,1.0,1.0,0.25,0.25
+MAGIC n=500 (8 bp/100cM),snp,0,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),founder,1,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),snp,1,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),founder,2,2,2,2,0,0.25,1.0,1.0,0.75,0.75
+MAGIC n=500 (8 bp/100cM),snp,2,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),founder,3,2,2,2,0,0.0,1.0,1.0,0.25,0.25
+MAGIC n=500 (8 bp/100cM),snp,3,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),founder,4,2,2,2,0,0.0,1.0,1.0,0.25,0.25
+MAGIC n=500 (8 bp/100cM),snp,4,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),founder,5,2,2,2,0,0.0,1.0,1.0,0.5,0.5
+MAGIC n=500 (8 bp/100cM),snp,5,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),founder,6,2,2,2,0,0.0,1.0,1.0,0.25,0.25
+MAGIC n=500 (8 bp/100cM),snp,6,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),founder,7,2,2,2,0,0.0,1.0,1.0,0.25,0.25
+MAGIC n=500 (8 bp/100cM),snp,7,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),founder,8,2,2,2,0,0.0,1.0,1.0,0.75,0.5
+MAGIC n=500 (8 bp/100cM),snp,8,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),founder,9,2,3,2,1,0.0,1.0,1.0,0.25,0.25
+MAGIC n=500 (8 bp/100cM),snp,9,2,3,2,1,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),founder,10,2,2,2,0,0.0,1.0,1.0,0.25,0.25
+MAGIC n=500 (8 bp/100cM),snp,10,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),founder,11,2,2,2,0,0.0,1.0,1.0,0.25,0.25
+MAGIC n=500 (8 bp/100cM),snp,11,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),founder,12,2,2,2,0,0.0,1.0,1.0,0.75,0.5
+MAGIC n=500 (8 bp/100cM),snp,12,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),founder,13,2,2,2,0,0.75,0.5,0.5,0.75,0.75
+MAGIC n=500 (8 bp/100cM),snp,13,2,3,2,1,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),founder,14,2,2,2,0,0.0,1.0,1.0,0.25,0.25
+MAGIC n=500 (8 bp/100cM),snp,14,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),founder,15,2,3,2,1,0.0,1.0,1.0,0.5,0.5
+MAGIC n=500 (8 bp/100cM),snp,15,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),founder,16,2,2,2,0,0.0,1.0,1.0,0.5,0.5
+MAGIC n=500 (8 bp/100cM),snp,16,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),founder,17,2,2,2,0,0.0,1.0,1.0,0.5,0.5
+MAGIC n=500 (8 bp/100cM),snp,17,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),founder,18,2,3,2,1,0.25,1.0,1.0,0.25,0.25
+MAGIC n=500 (8 bp/100cM),snp,18,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),founder,19,2,2,2,0,0.0,1.0,1.0,0.0,0.0
+MAGIC n=500 (8 bp/100cM),snp,19,2,2,2,0,0.0,1.0,1.0,0.0,0.0

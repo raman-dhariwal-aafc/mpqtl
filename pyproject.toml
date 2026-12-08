@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mpqtl"
+version = "0.3.0"
+description = "Multi-parent population (NAM/MAGIC) QTL mapping with founder-allele encoding, honest validation and interactive reports"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.23", "scipy>=1.9", "pandas>=1.5", "scikit-learn>=1.1", "plotly>=5.0"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+mpqtl = "mpqtl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

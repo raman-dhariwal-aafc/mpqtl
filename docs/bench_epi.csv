@@ -1,0 +1,235 @@
+kind,scenario,arch,enc,rep,pairs,df,any_sig,detected
+nam,additive only (null),multi-allelic,founder,0,950,5.0,True,
+nam,additive only (null),multi-allelic,snp,0,835,1.0,False,
+nam,additive only (null),multi-allelic,founder,1,949,5.0,False,
+nam,additive only (null),multi-allelic,snp,1,805,1.0,False,
+nam,additive only (null),multi-allelic,founder,2,950,5.0,False,
+nam,additive only (null),multi-allelic,snp,2,678,1.0,False,
+nam,additive only (null),multi-allelic,founder,3,950,5.0,False,
+nam,additive only (null),multi-allelic,snp,3,701,1.0,False,
+nam,additive only (null),multi-allelic,founder,4,950,5.0,False,
+nam,additive only (null),multi-allelic,snp,4,835,1.0,False,
+nam,additive only (null),multi-allelic,founder,5,949,5.0,False,
+nam,additive only (null),multi-allelic,snp,5,699,1.0,False,
+nam,additive only (null),multi-allelic,founder,6,950,5.0,True,
+nam,additive only (null),multi-allelic,snp,6,805,1.0,False,
+nam,additive only (null),multi-allelic,founder,7,950,5.0,False,
+nam,additive only (null),multi-allelic,snp,7,856,1.0,False,
+nam,additive only (null),multi-allelic,founder,8,950,5.0,False,
+nam,additive only (null),multi-allelic,snp,8,695,1.0,False,
+nam,additive only (null),multi-allelic,founder,9,950,5.0,False,
+nam,additive only (null),multi-allelic,snp,9,704,1.0,False,
+nam,additive only (null),multi-allelic,founder,10,950,5.0,False,
+nam,additive only (null),multi-allelic,snp,10,749,1.0,False,
+nam,additive only (null),multi-allelic,founder,11,950,5.0,False,
+nam,additive only (null),multi-allelic,snp,11,744,1.0,False,
+nam,additive only (null),multi-allelic,founder,12,950,5.0,False,
+nam,additive only (null),multi-allelic,snp,12,796,1.0,False,
+nam,additive only (null),multi-allelic,founder,13,950,5.0,False,
+nam,additive only (null),multi-allelic,snp,13,765,1.0,False,
+nam,additive only (null),multi-allelic,founder,14,950,5.0,False,
+nam,additive only (null),multi-allelic,snp,14,745,1.0,True,
+nam,epistasis + main effects,multi-allelic,founder,0,950,5.0,True,True
+nam,epistasis + main effects,multi-allelic,snp,0,835,1.0,False,False
+nam,epistasis + main effects,multi-allelic,founder,1,950,5.0,True,True
+nam,epistasis + main effects,multi-allelic,snp,1,805,1.0,True,True
+nam,epistasis + main effects,multi-allelic,founder,2,950,5.0,True,True
+nam,epistasis + main effects,multi-allelic,snp,2,678,1.0,False,False
+nam,epistasis + main effects,multi-allelic,founder,3,950,5.0,True,True
+nam,epistasis + main effects,multi-allelic,snp,3,701,1.0,False,False
+nam,epistasis + main effects,multi-allelic,founder,4,950,5.0,True,True
+nam,epistasis + main effects,multi-allelic,snp,4,835,1.0,True,True
+nam,epistasis + main effects,multi-allelic,founder,5,950,5.0,True,True
+nam,epistasis + main effects,multi-allelic,snp,5,700,1.0,True,True
+nam,epistasis + main effects,multi-allelic,founder,6,950,5.0,True,True
+nam,epistasis + main effects,multi-allelic,snp,6,805,1.0,False,False
+nam,epistasis + main effects,multi-allelic,founder,7,950,5.0,True,True
+nam,epistasis + main effects,multi-allelic,snp,7,856,1.0,True,True
+nam,epistasis + main effects,multi-allelic,founder,8,950,5.0,False,False
+nam,epistasis + main effects,multi-allelic,snp,8,695,1.0,False,False
+nam,epistasis + main effects,multi-allelic,founder,9,950,5.0,True,True
+nam,epistasis + main effects,multi-allelic,snp,9,704,1.0,True,False
+nam,epistasis + main effects,multi-allelic,founder,10,950,5.0,True,False
+nam,epistasis + main effects,multi-allelic,snp,10,749,1.0,False,False
+nam,epistasis + main effects,multi-allelic,founder,11,950,5.0,True,True
+nam,epistasis + main effects,multi-allelic,snp,11,744,1.0,True,True
+nam,epistasis + main effects,multi-allelic,founder,12,950,5.0,True,True
+nam,epistasis + main effects,multi-allelic,snp,12,796,1.0,True,False
+nam,epistasis + main effects,multi-allelic,founder,13,950,5.0,False,False
+nam,epistasis + main effects,multi-allelic,snp,13,765,1.0,False,False
+nam,epistasis + main effects,multi-allelic,founder,14,950,5.0,True,True
+nam,epistasis + main effects,multi-allelic,snp,14,745,1.0,False,False
+magic,epistasis + main effects,multi-allelic,founder,0,950,49.0,True,True
+magic,epistasis + main effects,multi-allelic,snp,0,950,1.0,False,False
+magic,epistasis + main effects,multi-allelic,founder,1,950,49.0,False,False
+magic,epistasis + main effects,multi-allelic,snp,1,950,1.0,False,False
+magic,epistasis + main effects,multi-allelic,founder,2,950,49.0,True,True
+magic,epistasis + main effects,multi-allelic,snp,2,950,1.0,False,False
+magic,epistasis + main effects,multi-allelic,founder,3,950,49.0,True,True
+magic,epistasis + main effects,multi-allelic,snp,3,950,1.0,False,False
+magic,epistasis + main effects,multi-allelic,founder,4,950,49.0,True,True
+magic,epistasis + main effects,multi-allelic,snp,4,950,1.0,False,False
+magic,epistasis + main effects,multi-allelic,founder,5,950,49.0,True,True
+magic,epistasis + main effects,multi-allelic,snp,5,950,1.0,False,False
+magic,epistasis + main effects,multi-allelic,founder,6,950,49.0,False,False
+magic,epistasis + main effects,multi-allelic,snp,6,950,1.0,False,False
+magic,epistasis + main effects,multi-allelic,founder,7,950,49.0,True,True
+magic,epistasis + main effects,multi-allelic,snp,7,950,1.0,False,False
+magic,epistasis + main effects,multi-allelic,founder,8,950,49.0,True,True
+magic,epistasis + main effects,multi-allelic,snp,8,950,1.0,False,False
+magic,epistasis + main effects,multi-allelic,founder,9,950,49.0,True,True
+magic,epistasis + main effects,multi-allelic,snp,9,950,1.0,False,False
+magic,epistasis + main effects,multi-allelic,founder,10,950,49.0,True,True
+magic,epistasis + main effects,multi-allelic,snp,10,950,1.0,False,False
+magic,epistasis + main effects,multi-allelic,founder,11,950,49.0,True,True
+magic,epistasis + main effects,multi-allelic,snp,11,950,1.0,False,False
+magic,pure epistasis,multi-allelic,founder,0,950,49.0,True,True
+magic,pure epistasis,multi-allelic,snp,0,950,1.0,False,False
+magic,pure epistasis,multi-allelic,founder,1,950,49.0,True,True
+magic,pure epistasis,multi-allelic,snp,1,950,1.0,False,False
+magic,pure epistasis,multi-allelic,founder,2,950,49.0,False,False
+magic,pure epistasis,multi-allelic,snp,2,950,1.0,False,False
+magic,pure epistasis,multi-allelic,founder,3,950,49.0,False,False
+magic,pure epistasis,multi-allelic,snp,3,950,1.0,False,False
+magic,pure epistasis,multi-allelic,founder,4,950,49.0,False,False
+magic,pure epistasis,multi-allelic,snp,4,950,1.0,True,False
+magic,pure epistasis,multi-allelic,founder,5,950,49.0,True,True
+magic,pure epistasis,multi-allelic,snp,5,950,1.0,False,False
+magic,pure epistasis,multi-allelic,founder,6,950,49.0,False,False
+magic,pure epistasis,multi-allelic,snp,6,950,1.0,False,False
+magic,pure epistasis,multi-allelic,founder,7,950,49.0,True,True
+magic,pure epistasis,multi-allelic,snp,7,950,1.0,False,False
+magic,pure epistasis,multi-allelic,founder,8,950,49.0,True,True
+magic,pure epistasis,multi-allelic,snp,8,950,1.0,False,False
+magic,pure epistasis,multi-allelic,founder,9,950,49.0,True,True
+magic,pure epistasis,multi-allelic,snp,9,950,1.0,False,False
+magic,pure epistasis,multi-allelic,founder,10,950,49.0,True,True
+magic,pure epistasis,multi-allelic,snp,10,950,1.0,False,False
+magic,pure epistasis,multi-allelic,founder,11,950,49.0,True,True
+magic,pure epistasis,multi-allelic,snp,11,950,1.0,False,False
+nam,pure epistasis,multi-allelic,founder,0,950,5.0,False,False
+nam,pure epistasis,multi-allelic,snp,0,835,1.0,False,False
+nam,pure epistasis,multi-allelic,founder,1,950,5.0,True,True
+nam,pure epistasis,multi-allelic,snp,1,805,1.0,False,False
+nam,pure epistasis,multi-allelic,founder,2,950,5.0,True,True
+nam,pure epistasis,multi-allelic,snp,2,678,1.0,True,True
+nam,pure epistasis,multi-allelic,founder,3,950,5.0,True,True
+nam,pure epistasis,multi-allelic,snp,3,701,1.0,True,False
+nam,pure epistasis,multi-allelic,founder,4,950,5.0,True,True
+nam,pure epistasis,multi-allelic,snp,4,835,1.0,False,False
+nam,pure epistasis,multi-allelic,founder,5,950,5.0,True,True
+nam,pure epistasis,multi-allelic,snp,5,700,1.0,True,True
+nam,pure epistasis,multi-allelic,founder,6,950,5.0,True,True
+nam,pure epistasis,multi-allelic,snp,6,805,1.0,True,False
+nam,pure epistasis,multi-allelic,founder,7,950,5.0,False,False
+nam,pure epistasis,multi-allelic,snp,7,856,1.0,False,False
+nam,pure epistasis,multi-allelic,founder,8,950,5.0,False,False
+nam,pure epistasis,multi-allelic,snp,8,695,1.0,False,False
+nam,pure epistasis,multi-allelic,founder,9,950,5.0,True,True
+nam,pure epistasis,multi-allelic,snp,9,704,1.0,False,False
+nam,pure epistasis,multi-allelic,founder,10,950,5.0,False,False
+nam,pure epistasis,multi-allelic,snp,10,749,1.0,False,False
+nam,pure epistasis,multi-allelic,founder,11,950,5.0,True,True
+nam,pure epistasis,multi-allelic,snp,11,744,1.0,True,True
+nam,pure epistasis,multi-allelic,founder,12,950,5.0,False,False
+nam,pure epistasis,multi-allelic,snp,12,796,1.0,False,False
+nam,pure epistasis,multi-allelic,founder,13,950,5.0,False,False
+nam,pure epistasis,multi-allelic,snp,13,765,1.0,False,False
+nam,pure epistasis,multi-allelic,founder,14,950,5.0,False,False
+nam,pure epistasis,multi-allelic,snp,14,745,1.0,False,False
+magic,epistasis + main effects,biallelic,founder,0,950,49.0,True,True
+magic,epistasis + main effects,biallelic,snp,0,950,1.0,True,False
+magic,epistasis + main effects,biallelic,founder,1,950,49.0,True,True
+magic,epistasis + main effects,biallelic,snp,1,950,1.0,True,True
+magic,epistasis + main effects,biallelic,founder,2,950,49.0,True,True
+magic,epistasis + main effects,biallelic,snp,2,950,1.0,False,False
+magic,epistasis + main effects,biallelic,founder,3,950,49.0,True,True
+magic,epistasis + main effects,biallelic,snp,3,950,1.0,False,False
+magic,epistasis + main effects,biallelic,founder,4,950,49.0,True,True
+magic,epistasis + main effects,biallelic,snp,4,950,1.0,False,False
+magic,epistasis + main effects,biallelic,founder,5,950,49.0,True,True
+magic,epistasis + main effects,biallelic,snp,5,950,1.0,True,False
+magic,epistasis + main effects,biallelic,founder,6,950,49.0,True,True
+magic,epistasis + main effects,biallelic,snp,6,950,1.0,False,False
+magic,epistasis + main effects,biallelic,founder,7,950,49.0,True,True
+magic,epistasis + main effects,biallelic,snp,7,950,1.0,False,False
+magic,epistasis + main effects,biallelic,founder,8,950,49.0,False,False
+magic,epistasis + main effects,biallelic,snp,8,950,1.0,False,False
+magic,epistasis + main effects,biallelic,founder,9,950,49.0,True,True
+magic,epistasis + main effects,biallelic,snp,9,950,1.0,True,False
+magic,epistasis + main effects,biallelic,founder,10,950,49.0,True,True
+magic,epistasis + main effects,biallelic,snp,10,950,1.0,False,False
+magic,epistasis + main effects,biallelic,founder,11,950,49.0,True,True
+magic,epistasis + main effects,biallelic,snp,11,950,1.0,True,True
+magic,pure epistasis,biallelic,founder,0,950,49.0,True,True
+magic,pure epistasis,biallelic,snp,0,950,1.0,False,False
+magic,pure epistasis,biallelic,founder,1,950,49.0,True,True
+magic,pure epistasis,biallelic,snp,1,949,1.0,False,False
+magic,pure epistasis,biallelic,founder,2,950,49.0,True,True
+magic,pure epistasis,biallelic,snp,2,950,1.0,True,False
+magic,pure epistasis,biallelic,founder,3,950,49.0,True,True
+magic,pure epistasis,biallelic,snp,3,950,1.0,False,False
+magic,pure epistasis,biallelic,founder,4,950,49.0,True,True
+magic,pure epistasis,biallelic,snp,4,950,1.0,True,True
+magic,pure epistasis,biallelic,founder,5,950,49.0,True,True
+magic,pure epistasis,biallelic,snp,5,950,1.0,False,False
+magic,pure epistasis,biallelic,founder,6,950,49.0,True,True
+magic,pure epistasis,biallelic,snp,6,950,1.0,False,False
+magic,pure epistasis,biallelic,founder,7,950,49.0,True,True
+magic,pure epistasis,biallelic,snp,7,950,1.0,False,False
+magic,pure epistasis,biallelic,founder,8,950,49.0,True,True
+magic,pure epistasis,biallelic,snp,8,950,1.0,False,False
+magic,pure epistasis,biallelic,founder,9,950,49.0,True,True
+magic,pure epistasis,biallelic,snp,9,950,1.0,False,False
+magic,pure epistasis,biallelic,founder,10,950,49.0,True,True
+magic,pure epistasis,biallelic,snp,10,950,1.0,False,False
+magic,pure epistasis,biallelic,founder,11,950,49.0,True,True
+magic,pure epistasis,biallelic,snp,11,950,1.0,True,True
+nam,epistasis + main effects,biallelic,founder,0,950,5.0,True,True
+nam,epistasis + main effects,biallelic,snp,0,835,1.0,True,True
+nam,epistasis + main effects,biallelic,founder,1,950,5.0,True,True
+nam,epistasis + main effects,biallelic,snp,1,805,1.0,False,False
+nam,epistasis + main effects,biallelic,founder,2,950,5.0,False,False
+nam,epistasis + main effects,biallelic,snp,2,678,1.0,False,False
+nam,epistasis + main effects,biallelic,founder,3,950,5.0,True,True
+nam,epistasis + main effects,biallelic,snp,3,701,1.0,False,False
+nam,epistasis + main effects,biallelic,founder,4,950,5.0,True,True
+nam,epistasis + main effects,biallelic,snp,4,835,1.0,True,True
+nam,epistasis + main effects,biallelic,founder,5,950,5.0,True,True
+nam,epistasis + main effects,biallelic,snp,5,700,1.0,True,False
+nam,epistasis + main effects,biallelic,founder,6,950,5.0,True,True
+nam,epistasis + main effects,biallelic,snp,6,805,1.0,True,True
+nam,epistasis + main effects,biallelic,founder,7,950,5.0,True,True
+nam,epistasis + main effects,biallelic,snp,7,856,1.0,True,False
+nam,epistasis + main effects,biallelic,founder,8,950,5.0,True,True
+nam,epistasis + main effects,biallelic,snp,8,707,1.0,True,False
+nam,epistasis + main effects,biallelic,founder,9,950,5.0,True,True
+nam,epistasis + main effects,biallelic,snp,9,704,1.0,True,True
+nam,epistasis + main effects,biallelic,founder,10,950,5.0,True,True
+nam,epistasis + main effects,biallelic,snp,10,754,1.0,True,True
+nam,epistasis + main effects,biallelic,founder,11,950,5.0,True,True
+nam,epistasis + main effects,biallelic,snp,11,744,1.0,False,False
+nam,pure epistasis,biallelic,founder,0,950,5.0,True,True
+nam,pure epistasis,biallelic,snp,0,835,1.0,True,True
+nam,pure epistasis,biallelic,founder,1,950,5.0,False,False
+nam,pure epistasis,biallelic,snp,1,805,1.0,False,False
+nam,pure epistasis,biallelic,founder,2,950,5.0,True,True
+nam,pure epistasis,biallelic,snp,2,692,1.0,True,True
+nam,pure epistasis,biallelic,founder,3,950,5.0,True,True
+nam,pure epistasis,biallelic,snp,3,701,1.0,False,False
+nam,pure epistasis,biallelic,founder,4,950,5.0,False,False
+nam,pure epistasis,biallelic,snp,4,835,1.0,False,False
+nam,pure epistasis,biallelic,founder,5,950,5.0,True,True
+nam,pure epistasis,biallelic,snp,5,691,1.0,False,False
+nam,pure epistasis,biallelic,founder,6,950,5.0,False,False
+nam,pure epistasis,biallelic,snp,6,813,1.0,False,False
+nam,pure epistasis,biallelic,founder,7,950,5.0,True,True
+nam,pure epistasis,biallelic,snp,7,856,1.0,False,False
+nam,pure epistasis,biallelic,founder,8,950,5.0,True,True
+nam,pure epistasis,biallelic,snp,8,695,1.0,True,True
+nam,pure epistasis,biallelic,founder,9,949,5.0,True,True
+nam,pure epistasis,biallelic,snp,9,704,1.0,True,True
+nam,pure epistasis,biallelic,founder,10,950,5.0,True,True
+nam,pure epistasis,biallelic,snp,10,753,1.0,True,True
+nam,pure epistasis,biallelic,founder,11,950,5.0,True,True
+nam,pure epistasis,biallelic,snp,11,744,1.0,True,True
