@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mpqtl web (prototype)</title>
+<style>
+:root{--bg:#fff;--fg:#1c1c1c;--mu:#666;--bd:#ddd;--ac:#1f6feb;--ok:#2b8a3e;--warn:#b35c00;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e8e8e8;--mu:#9a9a9a;--bd:#333;--ac:#58a6ff;--ok:#69db7c;--warn:#ffa94d;--card:#1d2026;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:16px}h1{font-size:21px;margin:0}h2{font-size:16px;margin:0 0 8px}
+header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:12px;padding:2px 10px;border-radius:99px;border:1px solid var(--bd);color:var(--mu)}.pill.ok{color:var(--ok);border-color:var(--ok)}
+section{border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:14px;background:var(--card)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:8px 0}label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:2px}
+label.i{flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--fg)}
+input,select{font:inherit;padding:5px 7px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg)}input[type=number]{width:96px}input[type=file]{max-width:230px;font-size:12px}
+button{font:inherit;padding:7px 16px;border:0;border-radius:6px;background:var(--ac);color:#fff;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button.s{background:transparent;color:var(--fg);border:1px solid var(--bd)}
+pre{background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:8px;max-height:200px;overflow:auto;font-size:12px;margin:8px 0 0;white-space:pre-wrap}
+.n{font-size:12px;color:var(--mu)}.w{color:var(--warn);font-size:13px}iframe{width:100%;height:900px;border:1px solid var(--bd);border-radius:8px;background:#fff}
+table{border-collapse:collapse;font-size:13px}td,th{padding:2px 10px;text-align:left;border-bottom:1px solid var(--bd)}.hide{display:none}
+</style></head><body><main>
+<header><h1>mpqtl web <span class="n">prototype</span></h1><span id="status" class="pill">Starting…</span>
+<span class="n">Your data never leaves this browser tab.</span></header>
+
+<section><h2>1. Data</h2>
+<div class="row"><label class="i"><input type="radio" name="src" value="demo" checked> Simulated example</label>
+<label class="i"><input type="radio" name="src" value="upload"> My data (CSV, qtl2-style)</label></div>
+<div id="demo">
+<div class="row"><label>Population<select id="d_kind"><option value="magic">MAGIC</option><option value="nam">NAM</option></select></label>
+<label>Lines<input id="d_n" type="number" value="300" min="100" max="1500"></label>
+<label>QTL<input id="d_qtl" type="number" value="3" min="1" max="5"></label>
+<label>Heritability<input id="d_h2" type="number" value="0.6" step="0.1" min="0.1" max="0.95"></label>
+<label>Epistatic pairs<input id="d_epi" type="number" value="0" min="0" max="2"></label>
+<label>Seed<input id="d_seed" type="number" value="1"></label>
+<button id="b_demo" disabled>Create example</button></div></div>
+<div id="upload" class="hide">
+<div class="row"><label>Genotypes (SNP calls)<input id="f_geno" type="file" accept=".csv,.txt"></label>
+<label>Founder genotypes<input id="f_founders" type="file" accept=".csv,.txt"></label>
+<label>Marker map (marker, chr, pos)<input id="f_map" type="file" accept=".csv,.txt"></label>
+<label>Phenotypes (id + traits)<input id="f_pheno" type="file" accept=".csv,.txt"></label></div>
+<div class="row"><label>Optional: covariates<input id="f_covar" type="file" accept=".csv,.txt"></label>
+<label>Optional: groups (NAM family / population)<input id="f_groups" type="file" accept=".csv,.txt"></label>
+<label>Population type<select id="u_kind"><option value="magic">MAGIC</option><option value="nam">NAM</option></select></label>
+<label>Map units<select id="u_units"><option value="cM">cM</option><option value="Mb">Mb (physical)</option><option value="bp">bp (physical)</option></select></label>
+<label id="l_cmmb" class="hide">cM per Mb (assumed)<input id="u_cmmb" type="number" value="4" step="0.5" min="0.1"></label>
+<label class="i hide" id="l_nam"><input id="u_nam" type="checkbox"> NAM: restrict each line to common parent + its family donor</label>
+<button id="b_upload" disabled>Import &amp; reconstruct</button></div>
+<p class="n">Markers and phenotypes may be in rows or columns (auto-detected); lines starting with # are ignored. Founders are the first column of the founder file's lines (the first founder is the common parent for NAM). Heterozygous or missing calls are treated as missing.</p></div>
+<div id="info" class="hide"></div></section>
+
+<section id="s2" class="hide"><h2>2. Analysis</h2>
+<div class="row"><label>Trait<select id="a_trait"></select></label>
+<label>Preset<select id="a_preset"><option value="quick">Quick</option><option value="standard" selected>Standard</option><option value="thorough">Thorough</option></select></label>
+<label>Permutations<input id="a_nperm" type="number" value="500" min="50"></label>
+<label>Stability subsamples<input id="a_nsub" type="number" value="30" min="2"></label>
+<label>Permutation-null runs<input id="a_nnull" type="number" value="3" min="0"></label></div>
+<div class="row"><label class="i"><input id="a_snp" type="checkbox"> also run single-SNP encoding</label>
+<label class="i"><input id="a_epi" type="checkbox" checked> epistasis (pairwise scan + QTL×QTL)</label>
+<label class="i"><input id="a_cv" type="checkbox"> nested cross-validation (slow)</label>
+<span id="a_cov"></span></div>
+<div class="row"><button id="b_run" disabled>Run analysis</button><button id="b_stop" class="s hide">Stop (restarts Python)</button><span id="timer" class="n"></span></div>
+<div class="row"><b>Gene annotation (optional)</b></div>
+<div class="row"><label class="i" id="l_annsim"><input id="ann_sim" type="checkbox"> use simulated gene annotation (demo)</label>
+<label>Gene models (GFF3, .gz ok)<input id="f_gff" type="file"></label><label>Functional table (CSV/TSV)<input id="f_func" type="file"></label>
+<label>GO names (optional)<input id="f_goname" type="file"></label></div>
+<div class="row"><label>Interval<select id="ann_iv"><option value="lod">1.5-LOD</option><option value="bayes">Bayes 95%</option></select></label>
+<label>Pad (kb)<input id="ann_pad" type="number" value="0" min="0"></label><label>Keywords (comma-separated)<input id="ann_kw" type="text" placeholder="flowering, kinase"></label></div>
+<p class="n">Needs marker physical positions (a bp or Mb column in the map) and a GFF3 from the same genome build. Chromosome names like Chr1 / chr1 / 1 are matched automatically.</p>
+<p class="n">Rough timings from Node-based Pyodide tests, not browsers: a 300-line simulated MAGIC set takes seconds to a minute; ArabMAGIC-sized data (about 700 lines, 1,200 markers, 19 founders) takes minutes. Very large panels are better run with the command-line package.</p>
+<pre id="log">Waiting for Python…</pre></section>
+
+<section id="s3" class="hide"><h2>3. Results</h2>
+<div class="row" id="dl"></div><iframe id="rep" title="report" sandbox="allow-scripts"></iframe></section>
+<p class="n">mpqtl 0.3.0 &middot; prototype: validated on simulations and one real MAGIC panel; not a replacement for R/qtl2 until benchmarked against it.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let worker, nextId = 1, pending = {}, ready = false, busy = false, info = null, t0 = 0, tick = null;
+const PRESETS = { quick: [200, 10, 0, false], standard: [500, 30, 3, true], thorough: [1000, 100, 10, true] };
+
+function log(t) { const el = $("log"); el.textContent += "\n" + t; el.scrollTop = el.scrollHeight; }
+function setStatus(t, ok) { const s = $("status"); s.textContent = t; s.className = "pill" + (ok ? " ok" : ""); }
+function sync() { const dis = !ready || busy; for (const b of ["b_demo", "b_upload"]) $(b).disabled = dis; $("b_run").disabled = dis || !info; $("b_stop").classList.toggle("hide", !busy); }
+
+function startWorker() {
+  ready = false; sync();
+  worker = new Worker("worker.js");
+  worker.onmessage = (e) => {
+    const m = e.data;
+    if (m.type === "status") { setStatus(m.text, m.ready); if (m.ready) { ready = true; $("log").textContent = "Python ready."; sync(); } }
+    else if (m.type === "log") log(m.text);
+    else if (m.type === "result" && pending[m.id]) { pending[m.id].res(m.data); delete pending[m.id]; }
+    else if (m.type === "error") { if (m.id && pending[m.id]) { pending[m.id].rej(new Error(m.text)); delete pending[m.id]; } else setStatus("Error: " + m.text); }
+  };
+  worker.postMessage({ type: "init", pyodideBase: new URLSearchParams(location.search).get("pyodide") || "" });
+}
+function call(fn, args, files) {
+  return new Promise((res, rej) => {
+    const id = nextId++; pending[id] = { res, rej };
+    worker.postMessage({ type: "call", id, fn, args, files: files || {} }, Object.values(files || {}));
+  });
+}
+async function guarded(label, fn) {
+  busy = true; sync(); t0 = Date.now(); log("\n== " + label);
+  tick = setInterval(() => { $("timer").textContent = ((Date.now() - t0) / 1000).toFixed(0) + " s"; }, 1000);
+  try { await fn(); } catch (e) { log("ERROR: " + e.message); } finally { clearInterval(tick); busy = false; sync(); }
+}
+function showInfo(i) {
+  info = i; const s = i.summary, rows = [["Lines", s.lines], ["Markers", s.markers], ["Founders", s.founders], ["Chromosomes", s.chromosomes],
+    ["Genetic length (cM)", Math.round(s.genetic_length_cM)], ["Founder-reconstruction confidence", i.recon_conf_mean.toFixed(3) + " (min " + i.recon_conf_min.toFixed(2) + ")"]];
+  if (i.meta.switch_scale) rows.push(["HMM switch rate / error", i.meta.switch_scale + " per 100 cM / " + i.meta.eps]);
+  for (const [k, v] of Object.entries(i.qc || {})) if (typeof v === "number") rows.push([k.replace(/_/g, " "), v]);
+  const w = i.meta.map_units && i.meta.map_units !== "cM" ? '<p class="w">Physical map: distances use an assumed constant ' + i.meta.cm_per_mb + ' cM/Mb. Positions are reported in Mb; intervals are approximate.</p>' : "";
+  $("info").innerHTML = "<table>" + rows.map((r) => "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>").join("") + "</table>" + w;
+  $("info").classList.remove("hide"); $("s2").classList.remove("hide");
+  $("a_trait").innerHTML = i.traits.map((t) => "<option>" + t + "</option>").join("");
+  $("a_cov").innerHTML = i.covar_cols.map((c) => '<label class="i"><input type="checkbox" class="cov" value="' + c + '" checked> adjust for ' + c + "</label>").join(" ");
+  $("a_snp").checked = false; $("a_snp").disabled = !i.has_snp;
+  $("l_annsim").classList.toggle("hide", document.querySelector('input[name=src]:checked').value !== "demo"); sync();
+}
+function applyPreset() { const p = PRESETS[$("a_preset").value]; $("a_nperm").value = p[0]; $("a_nsub").value = p[1]; $("a_nnull").value = p[2]; $("a_epi").checked = p[3]; }
+function download(name, text, type) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: type || "text/csv" })); a.download = name; a.textContent = name; a.className = "n"; return a;
+}
+function showResults(r) {
+  $("s3").classList.remove("hide"); $("rep").srcdoc = r.report;
+  const dl = $("dl"); dl.innerHTML = ""; dl.append(download(r.report_name, r.report, "text/html"));
+  for (const [n, t] of Object.entries(r.files)) dl.append(download(n, t));
+  $("s3").scrollIntoView({ behavior: "smooth" });
+}
+
+document.querySelectorAll('input[name=src]').forEach((r) => r.onchange = () => { const d = document.querySelector('input[name=src]:checked').value === "demo"; $("demo").classList.toggle("hide", !d); $("upload").classList.toggle("hide", d); });
+$("u_units").onchange = () => $("l_cmmb").classList.toggle("hide", $("u_units").value === "cM");
+$("u_kind").onchange = () => $("l_nam").classList.toggle("hide", $("u_kind").value !== "nam"); $("u_kind").onchange();
+$("a_preset").onchange = applyPreset; applyPreset();
+
+$("b_demo").onclick = () => guarded("Creating simulated population", async () => {
+  const kind = $("d_kind").value;
+  showInfo(await call("load_demo", { kind, n: +$("d_n").value, qtl: +$("d_qtl").value, h2: +$("d_h2").value, epi: +$("d_epi").value, seed: +$("d_seed").value, qtl_mode: kind === "nam" ? "shared" : "" }));
+  log("Population ready.");
+});
+$("b_upload").onclick = () => guarded("Importing data and reconstructing founder haplotypes", async () => {
+  const files = {}, need = { geno: "f_geno", founders: "f_founders", map: "f_map", pheno: "f_pheno" }, opt = { covar: "f_covar", groups: "f_groups" };
+  for (const [k, id] of Object.entries(need)) { const f = $(id).files[0]; if (!f) throw new Error("Please choose the " + k + " file"); files[k + ".csv"] = await f.arrayBuffer(); }
+  for (const [k, id] of Object.entries(opt)) { const f = $(id).files[0]; if (f) files[k + ".csv"] = await f.arrayBuffer(); }
+  showInfo(await call("load_tables", { kind: $("u_kind").value, map_units: $("u_units").value, cm_per_mb: +$("u_cmmb").value, nam_restrict: $("u_nam").checked }, files));
+  log("Population ready.");
+});
+$("b_run").onclick = () => guarded("Running analysis", async () => {
+  const methods = ["hk-founder"].concat($("a_snp").checked ? ["hk-snp"] : []);
+  const covar = [...document.querySelectorAll(".cov:checked")].map((c) => c.value);
+  let annotate = false;
+  if ($("ann_sim").checked) { log("annotation: " + JSON.stringify(await call("load_annotation", { simulated: true }))); annotate = true; }
+  else if ($("f_gff").files[0]) {
+    const af = { "gff.gff": await $("f_gff").files[0].arrayBuffer() };
+    if ($("f_func").files[0]) af["functional.csv"] = await $("f_func").files[0].arrayBuffer();
+    if ($("f_goname").files[0]) af["go_names.csv"] = await $("f_goname").files[0].arrayBuffer();
+    log("annotation: " + JSON.stringify(await call("load_annotation", {}, af))); annotate = true;
+  }
+  const r = await call("run", { annotate, ann_interval: $("ann_iv").value, ann_pad_kb: +$("ann_pad").value, keywords: $("ann_kw").value, enrich_perm: 3000, trait: $("a_trait").value, methods, nperm: +$("a_nperm").value, n_sub: +$("a_nsub").value, n_null: +$("a_nnull").value, n_sub_null: 6,
+    epistasis: $("a_epi").checked, cv: $("a_cv").checked, covar });
+  showResults(r); log("Done.");
+});
+$("b_stop").onclick = () => { worker.terminate(); busy = false; info = null; $("s2").classList.add("hide"); $("info").classList.add("hide"); clearInterval(tick); log("Stopped. Restarting Python; reload your data."); startWorker(); };
+startWorker();
+</script></body></html>

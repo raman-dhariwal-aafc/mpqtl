@@ -1,0 +1,2 @@
+# wheels fetched into web/wheels/ (pure-Python, py3-none-any). Pin versions.
+plotly==7.2.0
