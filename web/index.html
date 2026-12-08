@@ -70,7 +70,7 @@ table{border-collapse:collapse;font-size:13px}td,th{padding:2px 10px;text-align:
 
 <section id="s3" class="hide"><h2>3. Results</h2>
 <div class="row" id="dl"></div><iframe id="rep" title="report" sandbox="allow-scripts"></iframe></section>
-<p class="n">mpqtl 0.3.0 &middot; prototype: validated on simulations and one real MAGIC panel; not a replacement for R/qtl2 until benchmarked against it.</p>
+<p class="n">mpqtl 0.3.0 (web patch 1) &middot; prototype: validated on simulations and one real MAGIC panel; not a replacement for R/qtl2 until benchmarked against it.</p>
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
@@ -83,13 +83,15 @@ function sync() { const dis = !ready || busy; for (const b of ["b_demo", "b_uplo
 
 function startWorker() {
   ready = false; sync();
-  worker = new Worker("worker.js");
+  try { worker = new Worker("worker.js", { type: "module" }); }
+  catch (e) { setStatus("Error: this browser cannot start module workers (" + e.message + ")"); return; }
+  worker.onerror = (e) => { setStatus("Error: worker failed (" + (e.message || "see browser console") + ")"); log("Worker error: " + (e.message || "see browser console (F12)") + (e.filename ? " in " + e.filename : "")); };
   worker.onmessage = (e) => {
     const m = e.data;
     if (m.type === "status") { setStatus(m.text, m.ready); if (m.ready) { ready = true; $("log").textContent = "Python ready."; sync(); } }
     else if (m.type === "log") log(m.text);
     else if (m.type === "result" && pending[m.id]) { pending[m.id].res(m.data); delete pending[m.id]; }
-    else if (m.type === "error") { if (m.id && pending[m.id]) { pending[m.id].rej(new Error(m.text)); delete pending[m.id]; } else setStatus("Error: " + m.text); }
+    else if (m.type === "error") { if (m.id && pending[m.id]) { pending[m.id].rej(new Error(m.text)); delete pending[m.id]; } else { setStatus("Error: " + m.text.split("\n").pop()); log("ERROR: " + m.text); } }
   };
   worker.postMessage({ type: "init", pyodideBase: new URLSearchParams(location.search).get("pyodide") || "" });
 }

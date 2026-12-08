@@ -1,4 +1,4 @@
-/* Web Worker: loads Pyodide + mpqtl once, then executes calls from the page. Everything stays in the browser.
+/* Module Web Worker (started with {type: "module"}; Pyodide 314 refuses classic workers): loads Pyodide + mpqtl once, then executes calls from the page. Everything stays in the browser.
    Locations come from config.json (self-hosted Pyodide in ./pyodide/ by default) and wheels/manifest.json. */
 let py = null;
 function post(type, extra) { self.postMessage(Object.assign({ type }, extra || {})); }
@@ -10,8 +10,8 @@ async function init(override) {
   if (!/^https?:/.test(base)) base = absolute(base);
   if (!base.endsWith("/")) base += "/";
   post("status", { text: "Downloading Python (Pyodide)…" });
-  importScripts(base + "pyodide.js");
-  py = await loadPyodide({ indexURL: base });
+  const mod = await import(base + "pyodide.mjs");
+  py = await mod.loadPyodide({ indexURL: base });
   py.setStdout({ batched: (m) => post("log", { text: m }) });
   py.setStderr({ batched: (m) => post("log", { text: m }) });
   post("status", { text: "Loading numpy, scipy, pandas, scikit-learn…" });
