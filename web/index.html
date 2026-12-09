@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mpqtl web (prototype)</title>
+<title>Namagic: founder-haplotype QTL mapping</title>
 <style>
 :root{--bg:#fff;--fg:#1c1c1c;--mu:#666;--bd:#ddd;--ac:#1f6feb;--ok:#2b8a3e;--warn:#b35c00;--card:#fafafa}
 @media(prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e8e8e8;--mu:#9a9a9a;--bd:#333;--ac:#58a6ff;--ok:#69db7c;--warn:#ffa94d;--card:#1d2026;color-scheme:dark}}
@@ -14,13 +14,23 @@ section{border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom
 label.i{flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--fg)}
 input,select{font:inherit;padding:5px 7px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg)}input[type=number]{width:96px}input[type=file]{max-width:230px;font-size:12px}
 button{font:inherit;padding:7px 16px;border:0;border-radius:6px;background:var(--ac);color:#fff;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button.s{background:transparent;color:var(--fg);border:1px solid var(--bd)}
+.beta{color:var(--warn);border-color:var(--warn)}.tag{flex-basis:100%;margin-top:-6px}details{margin:0 0 14px;border:1px solid var(--bd);border-radius:10px;padding:8px 14px;background:var(--card)}summary{cursor:pointer;font-weight:600}details p,details li{font-size:13px}details a{color:var(--ac)}code.c{display:block;white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:8px;font-size:12px}
 pre{background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:8px;max-height:200px;overflow:auto;font-size:12px;margin:8px 0 0;white-space:pre-wrap}
 .n{font-size:12px;color:var(--mu)}.w{color:var(--warn);font-size:13px}iframe{width:100%;height:900px;border:1px solid var(--bd);border-radius:8px;background:#fff}
 table{border-collapse:collapse;font-size:13px}td,th{padding:2px 10px;text-align:left;border-bottom:1px solid var(--bd)}.hide{display:none}
 </style></head><body><main>
-<header><h1>mpqtl web <span class="n">prototype</span></h1><span id="status" class="pill">Starting…</span>
+<header><h1>Namagic <span class="pill beta">beta</span></h1><span class="n tag" id="tagline">Founder-haplotype QTL mapping with machine-learning validation</span><span id="status" class="pill">Starting…</span>
 <span class="n">Your data never leaves this browser tab.</span></header>
 
+<details id="about"><summary>About, how to cite, limits</summary>
+<p><b id="ab_name">Namagic</b> <span id="ab_ver"></span> &middot; <span id="ab_tag"></span></p>
+<p>Maps QTL in NAM, MAGIC and related inbred multi-parent populations from founder haplotypes, with permutation thresholds, stability resampling, variance explained, epistasis,
+gene annotation, and nested cross-validation against machine-learning baselines (random forest, gradient boosting, small neural network). The core is statistical (regression, mixed model, hidden Markov model); it is not a deep-learning method.</p>
+<p><b>Privacy:</b> everything runs in this browser tab. Your files are not uploaded to any server.</p>
+<p><b>Cite as:</b></p><code class="c" id="ab_cite">…</code>
+<p><b>Authors:</b> <span id="ab_auth"></span><br><b>Affiliation:</b> <span id="ab_aff"></span><br><b>License:</b> <span id="ab_lic"></span><br>
+<b>Code and issues:</b> <a id="ab_repo" target="_blank" rel="noopener">repository</a> &middot; <a id="ab_iss" target="_blank" rel="noopener">report a problem</a></p>
+<p><b>Beta limits:</b> validated on simulations, one real MAGIC panel (Arabidopsis) and the authors' own traits; not yet benchmarked against R/qtl2 or other tools; annotation not yet checked on real species GFFs; tested mainly in desktop Chrome-like browsers; large panels are better run with the command-line package.</p></details>
 <section><h2>1. Data</h2>
 <div class="row"><label class="i"><input type="radio" name="src" value="demo" checked> Simulated example</label>
 <label class="i"><input type="radio" name="src" value="upload"> My data (CSV, qtl2-style)</label></div>
@@ -70,7 +80,7 @@ table{border-collapse:collapse;font-size:13px}td,th{padding:2px 10px;text-align:
 
 <section id="s3" class="hide"><h2>3. Results</h2>
 <div class="row" id="dl"></div><iframe id="rep" title="report" sandbox="allow-scripts"></iframe></section>
-<p class="n">mpqtl 0.3.0 (web patch 1) &middot; prototype: validated on simulations and one real MAGIC panel; not a replacement for R/qtl2 until benchmarked against it.</p>
+<p class="n" id="foot">Namagic beta &middot; not a replacement for R/qtl2 until benchmarked against it.</p>
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
@@ -164,4 +174,12 @@ $("b_run").onclick = () => guarded("Running analysis", async () => {
 });
 $("b_stop").onclick = () => { worker.terminate(); busy = false; info = null; $("s2").classList.add("hide"); $("info").classList.add("hide"); clearInterval(tick); log("Stopped. Restarting Python; reload your data."); startWorker(); };
 startWorker();
+fetch("about.json").then((r) => r.json()).then((a) => {
+  const set = (id, t) => { $(id).textContent = t; };
+  set("ab_name", a.name); set("ab_ver", "v" + a.version + " (" + a.status + ")"); set("ab_tag", a.tagline); $("tagline").textContent = a.tagline;
+  set("ab_auth", a.authors); set("ab_aff", a.affiliation); set("ab_lic", a.license);
+  $("ab_repo").href = a.repository; $("ab_iss").href = a.issues;
+  set("ab_cite", a.authors + " (" + a.year + "). " + a.name + ": " + a.tagline + " (version " + a.version + ", " + a.status + "). " + (a.doi ? "https://doi.org/" + a.doi : a.repository) + ". " + a.cite_note);
+  set("foot", a.name + " " + a.version + " " + a.status + " \u00b7 not a replacement for R/qtl2 until benchmarked against it.");
+}).catch(() => {});
 </script></body></html>

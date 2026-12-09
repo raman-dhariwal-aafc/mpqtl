@@ -3,9 +3,9 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mpqtl"
-version = "0.3.0"
-description = "Multi-parent population (NAM/MAGIC) QTL mapping with founder-allele encoding, honest validation and interactive reports"
+name = "namagic"
+version = "0.4.0"
+description = "Namagic: Founder-haplotype QTL mapping with machine-learning validation (NAM, MAGIC and related multi-parent populations)"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = ["numpy>=1.23", "scipy>=1.9", "pandas>=1.5", "scikit-learn>=1.1", "plotly>=5.0"]
@@ -14,7 +14,7 @@ dependencies = ["numpy>=1.23", "scipy>=1.9", "pandas>=1.5", "scikit-learn>=1.1",
 dev = ["pytest"]
 
 [project.scripts]
-mpqtl = "mpqtl.cli:main"
+namagic = "namagic.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

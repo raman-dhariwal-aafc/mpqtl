@@ -1,11 +1,11 @@
-"""Glue between the web page and mpqtl. Runs inside Pyodide (Web Worker). All functions take/return JSON strings."""
+"""Glue between the web page and namagic. Runs inside Pyodide (Web Worker). All functions take/return JSON strings."""
 import json, os, shutil, warnings
 import numpy as np
 warnings.filterwarnings("ignore")
-from mpqtl import simulate
-from mpqtl.io import from_tables
-from mpqtl.pipeline import run_analysis
-from mpqtl.hmm import reconstruction_confidence
+from namagic import simulate
+from namagic.io import from_tables
+from namagic.pipeline import run_analysis
+from namagic.hmm import reconstruction_confidence
 
 POP = None
 ANN = None
@@ -43,7 +43,7 @@ def load_tables(opts_json):
 def load_annotation(opts_json):
     """Gene models (GFF3 or .gz) + optional functional table / GO names, or a simulated annotation for the demo."""
     global ANN
-    from mpqtl.annotate import Annotation, simulate_annotation
+    from namagic.annotate import Annotation, simulate_annotation
     o = json.loads(opts_json)
     if o.get("simulated"):
         if POP is None: raise RuntimeError("load data first")

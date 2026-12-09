@@ -1,6 +1,6 @@
-# mpqtl web app (prototype): runs in the browser with Pyodide, no install
+# namagic web app (beta): runs in the browser with Pyodide, no install
 
-Static site: `index.html`, `worker.js`, `app.py`, `config.json`, `wheels/` (mpqtl + plotly wheels, listed in `manifest.json`) and `pyodide/`
+Static site: `index.html`, `worker.js`, `app.py`, `config.json`, `wheels/` (namagic + plotly wheels, listed in `manifest.json`) and `pyodide/`
 (a trimmed Pyodide 314.0.8 with numpy, scipy, pandas, scikit-learn; about 40 MB). Python runs in a Web Worker; user data never leaves the browser tab.
 
 * Deploy: see `../HOSTING.md` (serve over https; GitHub Pages works).

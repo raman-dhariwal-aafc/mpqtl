@@ -1,9 +1,9 @@
 import numpy as np, pytest, tempfile
-from mpqtl import simulate, scan, multi_qtl, Population, read_qtl2
-from mpqtl.simulate import reconstruction_accuracy
-from mpqtl.io import write_qtl2
-from mpqtl.hmm import reconstruct
-from mpqtl.finemap import bayes_interval, lod_support_interval
+from namagic import simulate, scan, multi_qtl, Population, read_qtl2
+from namagic.simulate import reconstruction_accuracy
+from namagic.io import write_qtl2
+from namagic.hmm import reconstruct
+from namagic.finemap import bayes_interval, lod_support_interval
 
 
 @pytest.fixture(scope="module", params=["magic", "nam"])
@@ -67,7 +67,7 @@ def test_intervals():
 
 
 def test_stability_frequency_is_a_probability():
-    from mpqtl import stability_selection
+    from namagic import stability_selection
     p = simulate("magic", n=200, seed=8, h2=0.7, n_qtl=4)
     r = scan(p, "y", nperm=100)
     st = stability_selection(p, "y", r.thresholds[0.05], n_sub=8, n_null=1, n_sub_null=3)
@@ -75,7 +75,7 @@ def test_stability_frequency_is_a_probability():
 
 
 def test_pve_matches_simulated_truth():
-    from mpqtl import pve_table
+    from namagic import pve_table
     p = simulate("magic", n=500, seed=21, h2=0.6, n_qtl=3)
     cov = None
     r = scan(p, "y", nperm=100); q = multi_qtl(p, "y", r.thresholds[0.05])
@@ -85,7 +85,7 @@ def test_pve_matches_simulated_truth():
 
 
 def test_pve_by_family_nam():
-    from mpqtl import pve_table
+    from namagic import pve_table
     p = simulate("nam", n=500, n_families=5, seed=9, h2=0.6, qtl_mode="shared")
     r = scan(p, "y", covar_cols=["family"], nperm=100, strata=p.groups.values)
     q = multi_qtl(p, "y", r.thresholds[0.05], covar_cols=["family"], strata=p.groups.values)
@@ -94,7 +94,7 @@ def test_pve_by_family_nam():
 
 
 def test_pairwise_scan_finds_planted_pair_and_is_calibrated():
-    from mpqtl import pairwise_scan
+    from namagic import pairwise_scan
     p = simulate("magic", n=500, n_qtl=2, n_epi=1, h2=0.6, seed=3, epi_sd=1.0)
     pw = pairwise_scan(p, "y")
     e = p.meta["truth_epi"][0]
@@ -106,7 +106,7 @@ def test_pairwise_scan_finds_planted_pair_and_is_calibrated():
 
 
 def test_qtl_interactions_runs():
-    from mpqtl.epistasis import qtl_interactions
+    from namagic.epistasis import qtl_interactions
     p = simulate("magic", n=300, n_qtl=3, n_epi=1, seed=6)
     r = scan(p, "y", nperm=50); q = multi_qtl(p, "y", r.thresholds[0.05], refine=False)
     d = qtl_interactions(p, "y", q["index"])
@@ -114,7 +114,7 @@ def test_qtl_interactions_runs():
 
 
 def test_combine_populations():
-    from mpqtl import combine
+    from namagic import combine
     a = simulate("nam", n=120, n_families=1, seed=1); b = simulate("nam", n=120, n_families=1, seed=2)
     a.founders = ["Common", "Donor1"]; b.founders = ["Common", "Donor2"]
     c = combine([a, b], ["A", "B"])
@@ -122,7 +122,7 @@ def test_combine_populations():
 
 
 def test_hmm_ml_fit_recovers_scale():
-    from mpqtl.hmm import fit_hmm_params
+    from namagic.hmm import fit_hmm_params
     p = simulate("magic", n=150, seed=5, breakpoints=4.0)
     sw, eps, _ = fit_hmm_params(p.line_snp, p.founder_snp, p.chrom, p.cm, switch_grid=(1, 2, 4, 8, 16), eps_grid=(0.005, 0.02, 0.05))
     assert 2 <= sw <= 8
@@ -130,7 +130,7 @@ def test_hmm_ml_fit_recovers_scale():
 
 def test_physical_map_import_records_units():
     import tempfile, os, warnings
-    from mpqtl.io import write_qtl2, from_tables
+    from namagic.io import write_qtl2, from_tables
     p = simulate("magic", n=120, seed=7)
     with tempfile.TemporaryDirectory() as d:
         write_qtl2(p, d); mp = open(os.path.join(d, "sim_gmap.csv")).read()
@@ -155,7 +155,7 @@ def test_fast_multi_qtl_equals_reference(kind, enc):
 
 def test_lmm_only_chr_matches_full():
     p = simulate("magic", n=200, seed=3)
-    from mpqtl.scan import Scanner
+    from namagic.scan import Scanner
     full, _ = Scanner(p, "y", "lmm").lod()
     c = list(p.chr_slices())[2]
     part, _ = Scanner(p, "y", "lmm", only_chr=c).lod()
@@ -174,7 +174,7 @@ GFF_ENS = ("1\tensembl\tgene\t100\t900\t.\t+\t.\tID=gene:TraesCS1A02G000100;biot
 
 def test_gff_parsing_formats_and_gzip():
     import gzip
-    from mpqtl.annotate import read_gff
+    from namagic.annotate import read_gff
     g = read_gff(GFF_TAIR)
     assert list(g.gene_id) == ["AT1G01010", "AT1G01020", "AT2G01000"] and g.chr.tolist() == ["1", "1", "2"]
     assert g.description[1] == "ARV1 family protein" and g.name[0] == "NAC001"
@@ -184,7 +184,7 @@ def test_gff_parsing_formats_and_gzip():
 
 
 def test_functional_table_transcript_ids_and_go():
-    from mpqtl.annotate import Annotation
+    from namagic.annotate import Annotation
     func = "transcript\tdescription\tGO\nAT1G01010.1\tNAC protein\tGO:0003700;GO:0006355\nAT1G01010.2\t\tGO:0005634\nAT1G01020.1\tARV1\tGO:0016020\n"
     a = Annotation.from_files(GFF_TAIR, func)
     assert a.terms["go"]["AT1G01010"] == {"GO:0003700", "GO:0006355", "GO:0005634"}
@@ -193,7 +193,7 @@ def test_functional_table_transcript_ids_and_go():
 
 def test_interval_mapping_and_planted_enrichment():
     import pandas as pd
-    from mpqtl.annotate import simulate_annotation, qtl_physical_intervals, genes_in_intervals, enrichment, interval_summary
+    from namagic.annotate import simulate_annotation, qtl_physical_intervals, genes_in_intervals, enrichment, interval_summary
     p = simulate("magic", n=300, seed=12, h2=0.7, n_qtl=4)
     ann = simulate_annotation(p, seed=1)
     t = p.truth                                           # intervals centred on the true QTL (+-1 cM)
@@ -209,7 +209,7 @@ def test_interval_mapping_and_planted_enrichment():
 
 
 def test_called_intervals_map_to_genes():
-    from mpqtl.annotate import simulate_annotation, qtl_physical_intervals, genes_in_intervals
+    from namagic.annotate import simulate_annotation, qtl_physical_intervals, genes_in_intervals
     p = simulate("magic", n=300, seed=12, h2=0.7, n_qtl=3)
     r = scan(p, "y", nperm=100); q = multi_qtl(p, "y", r.thresholds[0.05])
     genes = genes_in_intervals(simulate_annotation(p, seed=1), qtl_physical_intervals(p, q))
@@ -217,7 +217,7 @@ def test_called_intervals_map_to_genes():
 
 
 def test_enrichment_null_is_not_inflated():
-    from mpqtl.annotate import simulate_annotation, qtl_physical_intervals, enrichment
+    from namagic.annotate import simulate_annotation, qtl_physical_intervals, enrichment
     p = simulate("magic", n=300, seed=3, n_qtl=3)
     ann = simulate_annotation(p, plant=False, seed=2)
     rng = np.random.default_rng(0); hits = 0
@@ -233,7 +233,7 @@ def test_enrichment_null_is_not_inflated():
 
 def test_cm_map_with_physical_column_keeps_mb():
     import tempfile, os
-    from mpqtl.io import write_qtl2, from_tables
+    from namagic.io import write_qtl2, from_tables
     p = simulate("magic", n=100, seed=7)
     with tempfile.TemporaryDirectory() as d:
         write_qtl2(p, d)

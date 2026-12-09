@@ -6,7 +6,7 @@ conversations. The repository (and the zip you last downloaded) is the single so
 1. **You** test the hosted app / CLI and note problems or wishes.
 2. **You** start (or continue) a chat with Claude and provide the current state:
    * attach the latest zip, **or** give the URL of a *public* repository (Claude's sandbox can download public GitHub files; this has not been tested with your repo), **or** paste only the changed files;
-   * say the version (shown at the bottom of the web page, and `mpqtl.__version__`).
+   * say the version (shown at the bottom of the web page, and `namagic.__version__`).
 3. **Claude** edits the code, runs the tests, and returns a new zip (or a list of changed files). It should also update `CHANGELOG.md`.
 4. **You** unzip and commit (replace files in the repo, `git add -A && git commit -m "..." && git push`). The Actions workflow redeploys the site.
 5. Repeat. Tag good versions (`git tag v0.3.1 && git push --tags`) so you can go back.

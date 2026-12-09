@@ -1,7 +1,7 @@
 """Type I error of the pairwise interaction scan under purely additive phenotypes."""
 import sys, time, warnings
 import pandas as pd
-from mpqtl import simulate, scan, multi_qtl, pairwise_scan
+from namagic import simulate, scan, multi_qtl, pairwise_scan
 warnings.filterwarnings("ignore")
 kind, reps, seed0, out = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
 rows = []

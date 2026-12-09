@@ -1,8 +1,8 @@
 """Does pooling (NAM) or multi-generation intercrossing (MAGIC) improve mapping resolution? Simulation study."""
 import sys, time, warnings
 import numpy as np, pandas as pd
-from mpqtl import simulate, scan, multi_qtl
-from mpqtl.benchmark import evaluate
+from namagic import simulate, scan, multi_qtl
+from namagic.benchmark import evaluate
 warnings.filterwarnings("ignore")
 SC = {  # name: (kind, simulate kwargs)
  "RIL n=100 (one family)":          ("nam",   dict(n=100, n_families=1, qtl_mode="shared")),

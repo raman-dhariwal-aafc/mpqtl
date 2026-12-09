@@ -1,0 +1,14 @@
+{
+ "name": "Namagic",
+ "tagline": "Founder-haplotype QTL mapping with machine-learning validation",
+ "version": "0.4.0",
+ "status": "beta",
+ "authors": "EDIT web/about.json: author names",
+ "affiliation": "EDIT web/about.json: affiliation",
+ "license": "EDIT web/about.json: license (e.g. MIT or Apache-2.0); also add a LICENSE file to the repository",
+ "repository": "https://github.com/raman-dhariwal-aafc/namagic",
+ "issues": "https://github.com/raman-dhariwal-aafc/namagic/issues",
+ "year": "2026",
+ "doi": "",
+ "cite_note": "Until a paper or DOI exists, cite the software and version."
+}

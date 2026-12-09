@@ -1,26 +1,33 @@
-# mpqtl: multi-parent population (NAM / MAGIC) QTL mapping
+# Namagic: founder-haplotype QTL mapping with machine-learning validation
+
+QTL mapping in NAM, MAGIC and related inbred multi-parent populations.
 
 Python package for QTL mapping in NAM, MAGIC and similar multi-parent populations. It was designed to avoid the problems of the
 dpGLAS preprint it grew out of (selection leakage, no null distribution, unsupported "fine mapping", no baselines, a "spatial"
 CNN over SHAP-ordered markers). Pure numpy / scipy / pandas / scikit-learn / plotly, so the same package runs as a CLI, a Python library and,
 through Pyodide, in the browser with no install (see `web/`).
 
-**Status: v0.3 prototype.** Validated on simulations and on one real MAGIC panel (ArabMAGIC, 19 founders). Not yet compared with R/qtl2,
+**Status: v0.4 beta.** Validated on simulations and on one real MAGIC panel (ArabMAGIC, 19 founders). Not yet compared with R/qtl2,
 mppR or TASSEL on the same data. 18 tests.
 
 ## Install and run
 ```bash
 pip install -e .                                   # Python >= 3.9
-mpqtl simulate --kind magic --n 500 --qtl 4 --out sim
-mpqtl run sim --out results --epistasis --cv       # -> results/report_y.html + CSV tables
-mpqtl run pop --out results --gff genes.gff3 --functional func.tsv --keywords flowering   # + candidate genes and enrichment
-mpqtl import-tables --geno G.csv --founders F.csv --map map.csv --pheno P.csv --kind magic \
+namagic simulate --kind magic --n 500 --qtl 4 --out sim
+namagic run sim --out results --epistasis --cv       # -> results/report_y.html + CSV tables
+namagic run pop --out results --gff genes.gff3 --functional func.tsv --keywords flowering   # + candidate genes and enrichment
+namagic import-tables --geno G.csv --founders F.csv --map map.csv --pheno P.csv --kind magic \
       --map-units Mb --cm-per-mb 4 --out pop       # SNP calls -> founder probabilities (HMM)
-mpqtl benchmark --kind nam --reps 25               # power / false positives / coverage against known truth
+namagic benchmark --kind nam --reps 25               # power / false positives / coverage against known truth
 pytest tests
 ```
 Python API: `simulate, Population, scan, multi_qtl, stability_selection, nested_cv, pve_table, pairwise_scan, combine, from_tables, read_qtl2`
 (see `examples/`).
+
+## What "machine-learning validation" means here
+The mapping itself is statistical (founder-haplotype regression, optional mixed model, hidden Markov model, permutation thresholds). Machine learning enters as **validation**: nested cross-validation
+(optional in the web app) in which QTL selection, thresholds and tuning happen inside each training fold, comparing the QTL model with ridge regression, random forest, gradient boosting and a small neural network.
+Namagic is not a deep-learning method; in our tests the neural network did not beat simpler models, and the results say so.
 
 ## What it does
 | Step | Implementation |

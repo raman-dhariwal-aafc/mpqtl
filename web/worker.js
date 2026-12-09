@@ -1,4 +1,4 @@
-/* Module Web Worker (started with {type: "module"}; Pyodide 314 refuses classic workers): loads Pyodide + mpqtl once, then executes calls from the page. Everything stays in the browser.
+/* Module Web Worker (started with {type: "module"}; Pyodide 314 refuses classic workers): loads Pyodide + namagic once, then executes calls from the page. Everything stays in the browser.
    Locations come from config.json (self-hosted Pyodide in ./pyodide/ by default) and wheels/manifest.json. */
 let py = null;
 function post(type, extra) { self.postMessage(Object.assign({ type }, extra || {})); }
@@ -16,7 +16,7 @@ async function init(override) {
   py.setStderr({ batched: (m) => post("log", { text: m }) });
   post("status", { text: "Loading numpy, scipy, pandas, scikit-learn…" });
   await py.loadPackage(["numpy", "scipy", "pandas", "scikit-learn", "micropip", "narwhals", "packaging"]);
-  post("status", { text: "Installing mpqtl…" });
+  post("status", { text: "Installing namagic…" });
   const manifest = await (await fetch(cfg.wheelsManifest)).json();
   const dir = cfg.wheelsManifest.replace(/[^/]*$/, "");
   for (const w of manifest.wheels) {

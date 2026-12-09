@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build everything the static web app needs in web/:  python scripts/build_web.py [--pyodide-dir DIR | --pyodide-tarball FILE_OR_URL]
 
-* builds the mpqtl wheel from this repo and fetches the pinned plotly wheel -> web/wheels/ + manifest.json
-* optionally trims a Pyodide distribution to what mpqtl needs -> web/pyodide/  (about 40 MB; needed once, and again only when upgrading Pyodide)
+* builds the namagic wheel from this repo and fetches the pinned plotly wheel -> web/wheels/ + manifest.json
+* optionally trims a Pyodide distribution to what namagic needs -> web/pyodide/  (about 40 MB; needed once, and again only when upgrading Pyodide)
 Pyodide releases: https://github.com/pyodide/pyodide/releases  (file: pyodide-<version>.tar.bz2)
 """
 import argparse, glob, json, os, shutil, subprocess, sys, tarfile, tempfile, urllib.request
@@ -21,7 +21,7 @@ def build_wheels():
     req = [l.strip() for l in open(os.path.join(WEB, "requirements-web.txt")) if l.strip() and not l.startswith("#")]
     subprocess.check_call([sys.executable, "-m", "pip", "download", "--no-deps", "--only-binary=:all:", "-d", out] + req)
     wheels = sorted(os.path.basename(f) for f in glob.glob(os.path.join(out, "*.whl")))
-    wheels.sort(key=lambda w: w.startswith("mpqtl"))            # dependencies first, mpqtl last
+    wheels.sort(key=lambda w: w.startswith("namagic"))            # dependencies first, namagic last
     json.dump({"wheels": wheels}, open(os.path.join(out, "manifest.json"), "w"), indent=1)
     print("wheels:", wheels)
 

@@ -1,0 +1,12 @@
+# Copy to the repository root as CITATION.cff after filling in the real values; GitHub then shows "Cite this repository".
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Namagic: Founder-haplotype QTL mapping with machine-learning validation"
+version: 0.4.0
+date-released: 2026-12-01
+authors:
+  - family-names: "FILL-IN"
+    given-names: "FILL-IN"
+    affiliation: "FILL-IN"
+repository-code: "https://github.com/raman-dhariwal-aafc/namagic"
+license: "FILL-IN (e.g. MIT)"

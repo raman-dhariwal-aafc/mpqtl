@@ -1,7 +1,7 @@
 """Pairwise interaction scan: type I error under additivity, power with and without main effects."""
 import sys, time, warnings
 import numpy as np, pandas as pd
-from mpqtl import simulate, scan, multi_qtl, pairwise_scan
+from namagic import simulate, scan, multi_qtl, pairwise_scan
 warnings.filterwarnings("ignore")
 SCEN = {"additive only (null)": dict(n_qtl=3, n_epi=0),
         "epistasis + main effects": dict(n_qtl=2, n_epi=1, epi_pure=False),

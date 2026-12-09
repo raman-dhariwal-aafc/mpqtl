@@ -1,4 +1,4 @@
-# Using mpqtl with different crops
+# Using namagic with different crops
 
 **What the tool assumes:** inbred (homozygous) lines from a known set of founders: RIL, DH, NAM families, MAGIC lines; biallelic SNP calls
 (or you can supply founder probabilities directly); a marker map with chromosome and position. Heterozygous populations (F2, backcrosses, outcrossing
