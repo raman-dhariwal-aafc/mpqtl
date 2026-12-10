@@ -28,6 +28,7 @@ class Population:
     true_founder: np.ndarray | None = None  # (n, m) simulated truth for reconstruction checks
     qc: dict = field(default_factory=dict)
     meta: dict = field(default_factory=dict)
+    allele_map: pd.DataFrame | None = None  # per-marker allele conversion table (raw-call imports)
 
     @property
     def n(self): return self.probs.shape[0]
@@ -93,6 +94,7 @@ class Population:
         self.pheno.to_csv(d / "pheno.csv")
         if self.covar is not None: self.covar.to_csv(d / "covar.csv")
         if self.groups is not None: self.groups.rename("group").to_csv(d / "groups.csv")
+        if self.allele_map is not None: self.allele_map.to_csv(d / "allele_map.csv", index=False)
         meta = {"founders": self.founders, "kind": self.kind, "truth": self.truth, "qc": self.qc, "meta": self.meta}
         (d / "meta.json").write_text(json.dumps(meta, indent=1, default=_jd))
         return d
@@ -109,9 +111,10 @@ class Population:
             g = pd.read_csv(d / "groups.csv", index_col=0, dtype=str); groups = g.iloc[:, 0]; groups.index = groups.index.astype(str)
             groups = groups.loc[pheno.index]
         g = lambda k: z[k] if k in z.files else None
+        amap = pd.read_csv(d / "allele_map.csv", keep_default_na=False) if (d / "allele_map.csv").exists() else None
         return cls(z["probs"], markers, pheno, meta["founders"], covar, groups, meta.get("kind", "magic"),
                    meta.get("truth"), g("line_snp"), g("founder_snp"), g("true_founder"),
-                   meta.get("qc", {}), meta.get("meta", {}))
+                   meta.get("qc", {}), meta.get("meta", {}), amap)
 
 
 def _jd(o):

@@ -4,7 +4,7 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-COL = {"hk-founder": "#1f6feb", "hk-snp": "#d9480f", "lmm-founder": "#7048e8", "lmm-snp": "#c2255c"}
+COL = {"hk-founder": "#1f6feb", "hk-snp": "#d9480f", "lmm-founder": "#7048e8", "lmm-snp": "#c2255c", "hk-common": "#0b7285", "lmm-common": "#0b7285"}
 GREEN = "#2b8a3e"
 
 

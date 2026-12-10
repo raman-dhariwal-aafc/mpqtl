@@ -9,4 +9,4 @@ from .variance import pve, pve_table
 from .epistasis import pairwise_scan
 from .combine import combine
 from .annotate import Annotation, simulate_annotation
-__version__ = "0.4.0"
+__version__ = "0.5.0"

@@ -37,6 +37,9 @@ def _design(pop, rows, encoding, sl=None):
         ref = int(np.argmax(P.sum((0, 1))))
         keep = [k for k in range(P.shape[2]) if k != ref]
         return P[:, :, keep], ref
+    if encoding == "common":     # 1 df: probability of NOT carrying the common parent's allele (ICIM-style A vs B contrast)
+        c = int(pop.meta.get("common_founder", 0))
+        return 1.0 - P[:, :, c:c + 1], None
     if encoding == "snp":
         if pop.founder_snp is None:
             raise ValueError("encoding='snp' needs founder SNP alleles")
@@ -254,7 +257,9 @@ def _marker_columns(pop, idx, encoding="founder"):
     cols = []
     for i in idx:
         P = pop.probs[:, i, :]
-        cols.append(P[:, 1:] if encoding == "founder" else (P * np.where(pop.founder_snp[i] < 0, .5, pop.founder_snp[i])).sum(1, keepdims=True))
+        if encoding == "founder": cols.append(P[:, 1:])
+        elif encoding == "common": cols.append(1.0 - P[:, int(pop.meta.get("common_founder", 0)):int(pop.meta.get("common_founder", 0)) + 1])
+        else: cols.append((P * np.where(pop.founder_snp[i] < 0, .5, pop.founder_snp[i])).sum(1, keepdims=True))
     return np.hstack(cols).astype(np.float64)
 
 

@@ -21,6 +21,8 @@ namagic import-tables --geno G.csv --founders F.csv --map map.csv --pheno P.csv 
 namagic benchmark --kind nam --reps 25               # power / false positives / coverage against known truth
 pytest tests
 ```
+Input formats for NAM and MAGIC (raw calls, parent-coded A/B, conversion, merging per-family files) are described in `docs/DATA_FORMATS.md`; examples in `examples/data_formats/`.
+
 Python API: `simulate, Population, scan, multi_qtl, stability_selection, nested_cv, pve_table, pairwise_scan, combine, from_tables, read_qtl2`
 (see `examples/`).
 
@@ -32,7 +34,7 @@ Namagic is not a deep-learning method; in our tests the neural network did not b
 ## What it does
 | Step | Implementation |
 |---|---|
-| Import | R/qtl2-style CSV or plain tables; markers/lines in rows or columns auto-detected; physical maps need an explicit `--map-units` and assumed `--cm-per-mb` (recorded and reported) |
+| Import | raw SNP calls (A/C/G/T, AA/AG, A/B, 0/1/2) translated to A/B with an auditable allele map and per-family A/B export; ICIM-style parent-coded NAM files (`--parent-coded`); R/qtl2-style CSV or plain tables; markers/lines in rows or columns auto-detected; physical maps need an explicit `--map-units` and assumed `--cm-per-mb` (recorded and reported) |
 | Reconstruction | Forward-backward HMM over founders; switch rate and genotype-error rate fitted by maximum likelihood; NAM lines can be restricted to common parent + family donor |
 | Scans | Haley-Knott regression with `founder` (K-1 columns, multi-allelic) or `snp` (1 df) encoding; optional mixed model with leave-one-chromosome-out kinship; covariates; permutation thresholds (within family for NAM) |
 | Multi-QTL | Stepwise conditional search + refinement (removes ghost peaks from long linkage blocks); incremental conditioning, about 4x faster than the reference path with identical output |

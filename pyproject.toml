@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "namagic"
-version = "0.4.0"
+version = "0.5.0"
 description = "Namagic: Founder-haplotype QTL mapping with machine-learning validation (NAM, MAGIC and related multi-parent populations)"
 readme = "README.md"
 requires-python = ">=3.9"

@@ -43,19 +43,22 @@ gene annotation, and nested cross-validation against machine-learning baselines 
 <label>Seed<input id="d_seed" type="number" value="1"></label>
 <button id="b_demo" disabled>Create example</button></div></div>
 <div id="upload" class="hide">
-<div class="row"><label>Genotypes (SNP calls)<input id="f_geno" type="file" accept=".csv,.txt"></label>
-<label>Founder genotypes<input id="f_founders" type="file" accept=".csv,.txt"></label>
+<div class="row"><label>Genotype format<select id="u_fmt"><option value="calls">SNP calls (A/C/G/T, AA/AG/GG, A/B, 0/1/2) + founder genotypes (recommended)</option><option value="parent_ab">Parent-coded A/B per family (ICIM-style) + families table</option></select></label></div>
+<div class="row"><label>Genotypes<input id="f_geno" type="file" accept=".csv,.txt"></label>
+<label id="l_founders">Founder genotypes<input id="f_founders" type="file" accept=".csv,.txt"></label>
 <label>Marker map (marker, chr, pos)<input id="f_map" type="file" accept=".csv,.txt"></label>
 <label>Phenotypes (id + traits)<input id="f_pheno" type="file" accept=".csv,.txt"></label></div>
 <div class="row"><label>Optional: covariates<input id="f_covar" type="file" accept=".csv,.txt"></label>
-<label>Optional: groups (NAM family / population)<input id="f_groups" type="file" accept=".csv,.txt"></label>
+<label>Groups (line, family) \u2013 NAM / parent-coded<input id="f_groups" type="file" accept=".csv,.txt"></label>
+<label>Families (group, parent_a, parent_b)<input id="f_families" type="file" accept=".csv,.txt"></label>
+<label id="l_codes" class="hide">Code for parent A / B<span><input id="u_ca" value="A" style="width:44px"> <input id="u_cb" value="B" style="width:44px"></span></label>
 <label>Population type<select id="u_kind"><option value="magic">MAGIC</option><option value="nam">NAM</option></select></label>
 <label>Map units<select id="u_units"><option value="cM">cM</option><option value="Mb">Mb (physical)</option><option value="bp">bp (physical)</option></select></label>
 <label id="l_cmmb" class="hide">cM per Mb (assumed)<input id="u_cmmb" type="number" value="4" step="0.5" min="0.1"></label>
 <label class="i hide" id="l_nam"><input id="u_nam" type="checkbox"> NAM: restrict each line to common parent + its family donor</label>
 <button id="b_upload" disabled>Import &amp; reconstruct</button></div>
-<p class="n">Markers and phenotypes may be in rows or columns (auto-detected); lines starting with # are ignored. Founders are the first column of the founder file's lines (the first founder is the common parent for NAM). Heterozygous or missing calls are treated as missing.</p></div>
-<div id="info" class="hide"></div></section>
+<p class="n">Markers may be in rows or columns (auto-detected); lines starting with # are ignored. <b>SNP calls:</b> the first founder in the founder file must be the common parent (NAM); heterozygous, missing and third-allele calls become missing. After import you can download the A/B translation (A = common parent allele) and the allele map. <b>Parent-coded:</b> each call says which parent of the line's family the allele came from; the families table gives parent_a and parent_b per group. Formats are explained in docs/DATA_FORMATS.md in the repository.</p></div>
+<div id="info" class="hide"></div><div id="conv" class="hide"><div class="row"><button id="b_conv" class="s">Prepare A/B translation files</button><span id="conv_links" class="n"></span></div></div></section>
 
 <section id="s2" class="hide"><h2>2. Analysis</h2>
 <div class="row"><label>Trait<select id="a_trait"></select></label>
@@ -64,6 +67,7 @@ gene annotation, and nested cross-validation against machine-learning baselines 
 <label>Stability subsamples<input id="a_nsub" type="number" value="30" min="2"></label>
 <label>Permutation-null runs<input id="a_nnull" type="number" value="3" min="0"></label></div>
 <div class="row"><label class="i"><input id="a_snp" type="checkbox"> also run single-SNP encoding</label>
+<label class="i hide" id="l_common"><input id="a_common" type="checkbox"> also run common-parent vs donors contrast (1 df, ICIM-like; NAM)</label>
 <label class="i"><input id="a_epi" type="checkbox" checked> epistasis (pairwise scan + QTL×QTL)</label>
 <label class="i"><input id="a_cv" type="checkbox"> nested cross-validation (slow)</label>
 <span id="a_cov"></span></div>
@@ -126,6 +130,11 @@ function showInfo(i) {
   $("info").classList.remove("hide"); $("s2").classList.remove("hide");
   $("a_trait").innerHTML = i.traits.map((t) => "<option>" + t + "</option>").join("");
   $("a_cov").innerHTML = i.covar_cols.map((c) => '<label class="i"><input type="checkbox" class="cov" value="' + c + '" checked> adjust for ' + c + "</label>").join(" ");
+  const cv = i.conversion;
+  if (cv) { const fc = cv.flag_counts || {}; $("info").innerHTML += '<p class="n">Call conversion: heterozygous ' + (100 * cv.het_fraction).toFixed(2) + '% and missing ' + (100 * cv.missing_fraction).toFixed(2) + '% of calls set to missing; markers flagged: multi-allelic ' + (fc.multiallelic || 0) + ', strand-ambiguous A/T or C/G ' + (fc.strand_ambiguous || 0) + ', line alleles absent in founders ' + (fc.line_alleles_absent_in_founders || 0) + '.' + ((fc.line_alleles_absent_in_founders || 0) > 0.05 * cv.markers ? ' <span class="w">Many markers have line alleles not seen in the founders: check that founder and line files use the same strand and coding.</span>' : "") + "</p>"; }
+  if (i.hmm_by_group) $("info").innerHTML += '<p class="n">HMM per family: ' + Object.entries(i.hmm_by_group).map(([g, v]) => g + " (" + v.lines + " lines, switch " + v.switch_scale + ", error " + v.eps + ")").join("; ") + "</p>";
+  $("conv").classList.toggle("hide", i.input_format !== "calls"); $("conv_links").innerHTML = "";
+  $("l_common").classList.toggle("hide", !i.is_nam); $("a_common").checked = false;
   $("a_snp").checked = false; $("a_snp").disabled = !i.has_snp;
   $("l_annsim").classList.toggle("hide", document.querySelector('input[name=src]:checked').value !== "demo"); sync();
 }
@@ -143,6 +152,7 @@ function showResults(r) {
 document.querySelectorAll('input[name=src]').forEach((r) => r.onchange = () => { const d = document.querySelector('input[name=src]:checked').value === "demo"; $("demo").classList.toggle("hide", !d); $("upload").classList.toggle("hide", d); });
 $("u_units").onchange = () => $("l_cmmb").classList.toggle("hide", $("u_units").value === "cM");
 $("u_kind").onchange = () => $("l_nam").classList.toggle("hide", $("u_kind").value !== "nam"); $("u_kind").onchange();
+$("u_fmt").onchange = () => { const ab = $("u_fmt").value === "parent_ab"; $("l_founders").classList.toggle("hide", ab); $("l_codes").classList.toggle("hide", !ab); if (ab) $("u_kind").value = "nam"; $("u_kind").onchange(); };
 $("a_preset").onchange = applyPreset; applyPreset();
 
 $("b_demo").onclick = () => guarded("Creating simulated population", async () => {
@@ -151,14 +161,22 @@ $("b_demo").onclick = () => guarded("Creating simulated population", async () =>
   log("Population ready.");
 });
 $("b_upload").onclick = () => guarded("Importing data and reconstructing founder haplotypes", async () => {
-  const files = {}, need = { geno: "f_geno", founders: "f_founders", map: "f_map", pheno: "f_pheno" }, opt = { covar: "f_covar", groups: "f_groups" };
+  const ab = $("u_fmt").value === "parent_ab", files = {};
+  const need = ab ? { geno: "f_geno", map: "f_map", pheno: "f_pheno", groups: "f_groups", families: "f_families" } : { geno: "f_geno", founders: "f_founders", map: "f_map", pheno: "f_pheno" };
+  const opt = ab ? { covar: "f_covar" } : { covar: "f_covar", groups: "f_groups", families: "f_families" };
   for (const [k, id] of Object.entries(need)) { const f = $(id).files[0]; if (!f) throw new Error("Please choose the " + k + " file"); files[k + ".csv"] = await f.arrayBuffer(); }
   for (const [k, id] of Object.entries(opt)) { const f = $(id).files[0]; if (f) files[k + ".csv"] = await f.arrayBuffer(); }
-  showInfo(await call("load_tables", { kind: $("u_kind").value, map_units: $("u_units").value, cm_per_mb: +$("u_cmmb").value, nam_restrict: $("u_nam").checked }, files));
+  showInfo(await call("load_tables", { format: $("u_fmt").value, kind: $("u_kind").value, map_units: $("u_units").value, cm_per_mb: +$("u_cmmb").value,
+    nam_restrict: $("u_nam").checked || ab, code_a: $("u_ca").value, code_b: $("u_cb").value }, files));
   log("Population ready.");
 });
+$("b_conv").onclick = () => guarded("Preparing A/B translation", async () => {
+  const f = await call("export_converted", {}); const box = $("conv_links"); box.innerHTML = "";
+  for (const [n, t] of Object.entries(f)) { box.append(download(n, t)); box.append(" \u00b7 "); }
+  log("Translation ready: " + Object.keys(f).join(", "));
+});
 $("b_run").onclick = () => guarded("Running analysis", async () => {
-  const methods = ["hk-founder"].concat($("a_snp").checked ? ["hk-snp"] : []);
+  const methods = ["hk-founder"].concat($("a_snp").checked ? ["hk-snp"] : [], $("a_common").checked ? ["hk-common"] : []);
   const covar = [...document.querySelectorAll(".cov:checked")].map((c) => c.value);
   let annotate = false;
   if ($("ann_sim").checked) { log("annotation: " + JSON.stringify(await call("load_annotation", { simulated: true }))); annotate = true; }

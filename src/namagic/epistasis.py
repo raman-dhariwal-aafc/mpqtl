@@ -25,6 +25,8 @@ def grid_markers(pop, grid_cM=10.0):
 
 def _enc(pop, rows, i, encoding, ref):
     P = pop.probs[rows, i, :].astype(float)
+    if encoding == "common":
+        c = int(pop.meta.get("common_founder", 0)); return 1.0 - P[:, c:c + 1]
     if encoding == "snp":
         return (P * np.where(pop.founder_snp[i] < 0, 0.5, pop.founder_snp[i])).sum(1, keepdims=True)
     return np.delete(P, ref, axis=1)

@@ -242,3 +242,93 @@ def test_cm_map_with_physical_column_keeps_mb():
         open(os.path.join(d, "m2.csv"), "w").write("\n".join(out))
         q = from_tables(os.path.join(d, "sim_geno.csv"), os.path.join(d, "sim_founder_geno.csv"), os.path.join(d, "m2.csv"), os.path.join(d, "sim_pheno.csv"))
     assert "Mb" in q.markers and abs(q.markers.Mb.max() - q.markers.cM.max() / 4) < 0.01
+
+
+# ---------------- input formats / conversion ----------------
+def _agree(pop, q):
+    idx = [list(pop.markers.marker).index(m) for m in q.markers.marker]
+    return (q.probs.argmax(2) == pop.true_founder[:, idx]).mean()
+
+
+@pytest.mark.parametrize("kind,style,fmt", [("nam", "calls", "single"), ("nam", "calls", "double"), ("nam", "calls", "symbolic"),
+                                            ("magic", "calls", "single"), ("nam", "parent_ab", "single")])
+def test_every_input_format_recovers_haplotypes(kind, style, fmt):
+    import tempfile, os
+    from namagic.datasets import write_example
+    from namagic.io import from_tables, from_parent_coded
+    with tempfile.TemporaryDirectory() as d:
+        pop = write_example(kind, style, d, n=120, seed=3, fmt=fmt, n_chr=2, chr_len=100, spacing=2)
+        j = lambda f: os.path.join(d, f)
+        if style == "calls":
+            kw = dict(groups=j("groups.csv"), families=j("families.csv"), allowed_by_group=True) if kind == "nam" else {}
+            q = from_tables(j("geno.csv"), j("founders.csv"), j("map.csv"), j("pheno.csv"), kind=kind, **kw)
+        else:
+            q = from_parent_coded(j("geno.csv"), j("map.csv"), j("pheno.csv"), j("groups.csv"), j("families.csv"))
+    assert q.validate() and _agree(pop, q) > (0.97 if kind == "nam" else 0.85)
+
+
+def test_converter_anchors_A_to_first_founder_and_flags():
+    import pandas as pd
+    from namagic.convert import convert_calls
+    cols = ["m1", "m2", "m3", "m4"]
+    F = pd.DataFrame([["G", "A", "C", "A"], ["A", "A", "T", "T"]], index=["Common", "D1"], columns=cols)
+    L = pd.DataFrame([["G", "A", "C", "T"], ["AA", "N", "TT", "R"], ["GG", "A", "T", "A"]], index=["a", "b", "c"], columns=cols)
+    c = convert_calls(L, F)
+    assert c.founders[0].tolist() == [0, 0, 0, 0] and c.founders[1].tolist() == [1, 0, 1, 1]
+    assert c.lines[1].tolist() == [1, -1, 1, -1]            # AA -> B, N -> missing, TT -> B, R (het) -> missing
+    t = c.table.set_index("marker")
+    assert "not_polymorphic_in_founders" in t.loc["m2", "flags"] and "strand_ambiguous" in t.loc["m4", "flags"]
+    assert t.loc["m1", "allele_A"] == "G" and t.loc["m1", "allele_B"] == "A"
+
+
+def test_numeric_and_vcf_like_codes():
+    import pandas as pd
+    from namagic.convert import convert_calls
+    F = pd.DataFrame([["0/0", "1/1"], ["1/1", "1/1"]], index=["P1", "P2"], columns=["m1", "m2"])
+    L = pd.DataFrame([["0/0", "./."], ["1/1", "0/1"]], index=["a", "b"], columns=["m1", "m2"])
+    c = convert_calls(L, F)
+    assert c.lines.tolist() == [[0, -1], [1, -1]] and c.founders[:, 0].tolist() == [0, 1]
+
+
+def test_common_encoding_runs_and_wins_for_shared_allele():
+    p = simulate("nam", n=300, n_families=5, qtl_mode="shared", noise_sd=1.0, n_qtl=2, seed=15)
+    a = scan(p, "y", encoding="common", covar_cols=["family"], nperm=60, strata=p.groups.values)
+    b = scan(p, "y", encoding="founder", covar_cols=["family"], nperm=60, strata=p.groups.values)
+    assert a.lod.max() > b.lod.max() - 3 and a.thresholds[0.05] < b.thresholds[0.05]      # 1 df -> lower threshold
+
+
+def test_ab_export_and_convert_files_roundtrip():
+    import tempfile, os
+    from namagic.datasets import write_example
+    from namagic.io import convert_files, from_tables, from_parent_coded
+    with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as o:
+        write_example("nam", "calls", d, n=120, seed=5, fmt="double", n_chr=2, chr_len=80, spacing=2)
+        j = lambda f: os.path.join(d, f)
+        s = convert_files(j("geno.csv"), j("founders.csv"), j("map.csv"), o, j("groups.csv"), j("families.csv"))
+        assert len(s["family_files"]) == 3 and os.path.exists(os.path.join(o, "allele_map.csv"))
+        import pandas as pd
+        fam = pd.read_csv(os.path.join(o, "genotypes_AB_family_fam1.csv"), index_col=0)
+        assert set(fam.values.ravel()) <= {"A", "B", "-"} and fam.shape[1] < 100
+    # export from a Population and check allele map persistence
+    with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as o:
+        write_example("magic", "calls", d, n=100, seed=6, n_chr=2, chr_len=80, spacing=2)
+        j = lambda f: os.path.join(d, f)
+        q = from_tables(j("geno.csv"), j("founders.csv"), j("map.csv"), j("pheno.csv"), kind="magic")
+        q.save(o); from namagic import Population; r = Population.load(o)
+        assert r.allele_map is not None and len(r.allele_map) == q.m
+
+
+def test_merge_family_files_roundtrip():
+    import tempfile, os
+    from namagic.datasets import write_example
+    from namagic.io import convert_files, merge_family_files, from_parent_coded, from_tables
+    with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as o, tempfile.TemporaryDirectory() as m:
+        pop = write_example("nam", "calls", d, n=150, seed=8, fmt="single", n_chr=2, chr_len=100, spacing=2)
+        j = lambda f: os.path.join(d, f)
+        convert_files(j("geno.csv"), j("founders.csv"), j("map.csv"), o, j("groups.csv"), j("families.csv"))
+        specs = [(f"fam{i}", os.path.join(o, f"genotypes_AB_family_fam{i}.csv"), "Common", f"F{i}") for i in (1, 2, 3)]
+        s = merge_family_files(specs, m)
+        assert s["families"] == 3 and s["lines"] == 150
+        q = from_parent_coded(os.path.join(m, "geno.csv"), j("map.csv"), j("pheno.csv"), os.path.join(m, "groups.csv"), os.path.join(m, "families.csv"))
+    idx = [list(pop.markers.marker).index(x) for x in q.markers.marker]
+    assert (q.probs.argmax(2) == pop.true_founder[:, idx]).mean() > 0.95

@@ -18,6 +18,8 @@ def _blocks(pop, rows, idx, encoding):
         if encoding == "founder":
             present = np.flatnonzero(P.mean(0) > 0.01)
             out.append(P[:, present[1:]] if len(present) > 1 else np.zeros((len(P), 0)))
+        elif encoding == "common":
+            c = int(pop.meta.get("common_founder", 0)); out.append(1.0 - P[:, c:c + 1])
         else:
             out.append((P * np.where(pop.founder_snp[i] < 0, 0.5, pop.founder_snp[i])).sum(1, keepdims=True))
     return out

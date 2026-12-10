@@ -5,7 +5,7 @@ import pandas as pd
 from .simulate import simulate, reconstruction_accuracy
 from .scan import scan, multi_qtl
 
-METHODS = {"hk-founder": ("hk", "founder"), "hk-snp": ("hk", "snp"), "lmm-founder": ("lmm", "founder")}
+METHODS = {"hk-founder": ("hk", "founder"), "hk-snp": ("hk", "snp"), "lmm-founder": ("lmm", "founder"), "hk-common": ("hk", "common"), "lmm-common": ("lmm", "common")}
 
 
 def evaluate(pop, calls, tol=10.0):

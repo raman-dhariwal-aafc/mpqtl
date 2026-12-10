@@ -3,7 +3,7 @@ import json, os, shutil, warnings
 import numpy as np
 warnings.filterwarnings("ignore")
 from namagic import simulate
-from namagic.io import from_tables
+from namagic.io import from_tables, from_parent_coded
 from namagic.pipeline import run_analysis
 from namagic.hmm import reconstruction_confidence
 
@@ -18,7 +18,9 @@ def _info(p):
             "recon_conf_mean": float(conf.mean()), "recon_conf_min": float(conf.min()),
             "traits": list(p.pheno.columns), "groups": None if p.groups is None else sorted(set(map(str, p.groups))),
             "has_snp": p.founder_snp is not None, "n_founders": p.K,
-            "covar_cols": [] if p.covar is None else list(p.covar.columns)}
+            "covar_cols": [] if p.covar is None else list(p.covar.columns),
+            "input_format": p.meta.get("input_format"), "conversion": p.meta.get("conversion"), "is_nam": p.kind == "nam" and bool(p.meta.get("common_parent_shared", True)),
+            "hmm_by_group": p.meta.get("hmm_by_group")}
 
 
 def load_demo(opts_json):
@@ -30,14 +32,30 @@ def load_demo(opts_json):
 
 
 def load_tables(opts_json):
-    """Files written by the page to /data: geno.csv founders.csv map.csv pheno.csv [covar.csv groups.csv]."""
+    """Files written by the page to /data. calls: geno.csv founders.csv map.csv pheno.csv [groups.csv families.csv covar.csv];
+    parent_ab: geno.csv map.csv pheno.csv groups.csv families.csv [covar.csv]."""
     global POP
     o = json.loads(opts_json)
     ex = lambda f: f"/data/{f}" if os.path.exists(f"/data/{f}") else None
-    POP = from_tables("/data/geno.csv", "/data/founders.csv", "/data/map.csv", "/data/pheno.csv", covar=ex("covar.csv"), groups=ex("groups.csv"),
-                      kind=o.get("kind", "magic"), map_units=o.get("map_units", "cM"), cm_per_mb=float(o.get("cm_per_mb", 4.0)),
-                      allowed_by_group=bool(o.get("nam_restrict", False)), switch_scale=o.get("switch_scale"), eps=o.get("eps"))
+    common = dict(kind=o.get("kind", "magic"), map_units=o.get("map_units", "cM"), cm_per_mb=float(o.get("cm_per_mb", 4.0)),
+                  switch_scale=o.get("switch_scale"), eps=o.get("eps"), covar=ex("covar.csv"))
+    if o.get("format") == "parent_ab":
+        if not (ex("groups.csv") and ex("families.csv")): raise RuntimeError("parent-coded data needs the groups file and the families table")
+        POP = from_parent_coded("/data/geno.csv", "/data/map.csv", "/data/pheno.csv", "/data/groups.csv", "/data/families.csv",
+                                code_a=o.get("code_a", "A"), code_b=o.get("code_b", "B"), **common)
+    else:
+        POP = from_tables("/data/geno.csv", "/data/founders.csv", "/data/map.csv", "/data/pheno.csv", groups=ex("groups.csv"), families=ex("families.csv"),
+                          allowed_by_group=bool(o.get("nam_restrict", False)), **common)
     return json.dumps(_info(POP))
+
+
+def export_converted(opts_json):
+    """A/B translation of the imported raw calls (A = common parent / first founder) + allele map, as CSV text."""
+    from namagic.convert import export_ab
+    if POP is None: raise RuntimeError("load data first")
+    files = {k: v.to_csv(index_label="line") for k, v in export_ab(POP).items()}
+    if POP.allele_map is not None: files["allele_map.csv"] = POP.allele_map.to_csv(index=False)
+    return json.dumps(files)
 
 
 def load_annotation(opts_json):

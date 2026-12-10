@@ -1,4 +1,10 @@
 # Changelog
+## 0.5.0 (beta)
+* Input: robust raw-call translation to A/B (A = first founder / common parent) for A/C/G/T, two-letter, symbolic and numeric calls, with an allele map and QC flags; `namagic convert` and per-family A/B export.
+* Input: ICIM-style parent-coded NAM import (`--parent-coded`, families table) with per-family haplotype models; `merge-ab` to combine per-family files; `example` to write template files.
+* New encoding `common` (common parent vs donors, 1 df; method `hk-common`) for NAM.
+* Web app: genotype-format selector, families table, conversion summary and downloadable A/B files, common-parent option.
+* `docs/DATA_FORMATS.md`, example datasets, 10 new tests.
 ## 0.4.0 (beta)
 * **Renamed from `mpqtl` to Namagic** (Python package `namagic`, command `namagic`). Update imports: `from mpqtl import ...` -> `from namagic import ...`.
 * Web page: beta label, tagline, About / how-to-cite panel driven by `web/about.json` (edit authors, affiliation, license there).
