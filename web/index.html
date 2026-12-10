@@ -84,7 +84,7 @@ gene annotation, and nested cross-validation against machine-learning baselines 
 
 <section id="s3" class="hide"><h2>3. Results</h2>
 <div class="row" id="dl"></div><iframe id="rep" title="report" sandbox="allow-scripts"></iframe></section>
-<p class="n" id="foot">Namagic beta &middot; not a replacement for R/qtl2 until benchmarked against it.</p>
+<p class="n" id="foot">Namagic beta</p>
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
@@ -198,6 +198,6 @@ fetch("about.json").then((r) => r.json()).then((a) => {
   set("ab_auth", a.authors); set("ab_aff", a.affiliation); set("ab_lic", a.license);
   $("ab_repo").href = a.repository; $("ab_iss").href = a.issues;
   set("ab_cite", a.authors + " (" + a.year + "). " + a.name + ": " + a.tagline + " (version " + a.version + ", " + a.status + "). " + (a.doi ? "https://doi.org/" + a.doi : a.repository) + ". " + a.cite_note);
-  set("foot", a.name + " " + a.version + " " + a.status + " \u00b7 not a replacement for R/qtl2 until benchmarked against it.");
+  set("foot", a.name + " " + a.version + " " + a.status);
 }).catch(() => {});
 </script></body></html>
