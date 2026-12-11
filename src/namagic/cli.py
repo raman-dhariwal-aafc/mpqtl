@@ -29,7 +29,7 @@ def main(argv=None):
     r = sub.add_parser("run"); r.add_argument("dir"); r.add_argument("--trait", action="append"); r.add_argument("--out", required=True)
     r.add_argument("--methods", default="hk-founder,hk-snp"); r.add_argument("--nperm", type=int, default=1000)
     r.add_argument("--n-sub", type=int, default=100); r.add_argument("--n-null", type=int, default=10); r.add_argument("--cv", action="store_true")
-    r.add_argument("--covar", action="append"); r.add_argument("--epistasis", action="store_true"); r.add_argument("--gff"); r.add_argument("--functional"); r.add_argument("--go-names"); r.add_argument("--term-cols", action="append"); r.add_argument("--ann-interval", default="lod", choices=["lod", "bayes"]); r.add_argument("--pad-kb", type=float, default=0.0); r.add_argument("--keywords", help="comma-separated"); r.add_argument("--chr-map", help="e.g. Chr1=1,ChrC=C"); r.add_argument("--grid", type=float, default=10.0); r.add_argument("--seed", type=int, default=1); r.add_argument("--offline", action="store_true")
+    r.add_argument("--covar", action="append"); r.add_argument("--epistasis", action="store_true"); r.add_argument("--fig-format", default="png", choices=["png", "svg", "jpeg", "webp"], help="format of the camera-button download in figures"); r.add_argument("--offline-report", action="store_true", help="also write a self-contained report that works offline"); r.add_argument("--gff"); r.add_argument("--functional"); r.add_argument("--go-names"); r.add_argument("--term-cols", action="append"); r.add_argument("--ann-interval", default="lod", choices=["lod", "bayes"]); r.add_argument("--pad-kb", type=float, default=0.0); r.add_argument("--keywords", help="comma-separated"); r.add_argument("--chr-map", help="e.g. Chr1=1,ChrC=C"); r.add_argument("--grid", type=float, default=10.0); r.add_argument("--seed", type=int, default=1); r.add_argument("--offline", action="store_true")
     b = sub.add_parser("benchmark"); b.add_argument("--kind", default="magic"); b.add_argument("--reps", type=int, default=10)
     b.add_argument("--methods", default="hk-founder,hk-snp"); b.add_argument("--n", type=int, default=300); b.add_argument("--h2", type=float, default=0.5)
     b.add_argument("--biallelic", action="store_true"); b.add_argument("--csv")
@@ -77,7 +77,7 @@ def main(argv=None):
             ann = Annotation.from_files(a.gff, a.functional, a.go_names, a.term_cols, cmap); print("annotation:", ann.summary())
         for tr in (a.trait or list(p.pheno.columns)):
             run_analysis(p, tr, a.out, a.methods.split(","), a.nperm, a.n_sub, a.n_null, cv=a.cv, covar_cols=a.covar, seed=a.seed, offline=a.offline, epistasis=a.epistasis, grid_cM=a.grid, annotation=ann, ann_interval=a.ann_interval, ann_pad_kb=a.pad_kb,
-                         keywords=a.keywords.split(',') if a.keywords else None)
+                         keywords=a.keywords.split(',') if a.keywords else None, fig_format=a.fig_format, offline_copy=a.offline_report)
     elif a.cmd == "benchmark":
         from .benchmark import run_benchmark, summarize
         df = run_benchmark(a.kind, a.reps, tuple(a.methods.split(",")), a.n, a.h2, qtl_biallelic=a.biallelic)

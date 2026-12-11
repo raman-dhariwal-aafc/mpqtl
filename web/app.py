@@ -1,5 +1,5 @@
 """Glue between the web page and namagic. Runs inside Pyodide (Web Worker). All functions take/return JSON strings."""
-import json, os, shutil, warnings
+import base64, json, os, shutil, warnings
 import numpy as np
 warnings.filterwarnings("ignore")
 from namagic import simulate
@@ -53,9 +53,14 @@ def export_converted(opts_json):
     """A/B translation of the imported raw calls (A = common parent / first founder) + allele map, as CSV text."""
     from namagic.convert import export_ab
     if POP is None: raise RuntimeError("load data first")
+    import io, zipfile
+    from namagic.export import describe
     files = {k: v.to_csv(index_label="line") for k, v in export_ab(POP).items()}
     if POP.allele_map is not None: files["allele_map.csv"] = POP.allele_map.to_csv(index=False)
-    return json.dumps(files)
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for k, v in files.items(): z.writestr("namagic_AB_translation/" + k, v)
+    return json.dumps({"files": files, "file_info": {k: describe(k) for k in files}, "zip_b64": base64.b64encode(buf.getvalue()).decode(), "zip_name": "namagic_AB_translation.zip"})
 
 
 def load_annotation(opts_json):
@@ -82,8 +87,14 @@ def run(opts_json):
                        cv_repeats=1, covar_cols=o.get("covar") or None, seed=int(o.get("seed", 1)), epistasis=bool(o.get("epistasis", False)),
                        grid_cM=float(o.get("grid", 10.0)),
                        annotation=ANN if o.get("annotate") else None, ann_interval=o.get("ann_interval", "lod"), ann_pad_kb=float(o.get("ann_pad_kb", 0)),
-                       keywords=[k.strip() for k in o.get("keywords", "").split(",") if k.strip()] or None, enrich_perm=int(o.get("enrich_perm", 3000)))
-    files = {f: open(os.path.join(OUT, f)).read() for f in sorted(os.listdir(OUT))
-             if f.endswith(".csv") or f.endswith(".html")}
-    rep = next(f for f in files if f.startswith("report_"))
-    return json.dumps({"report": files.pop(rep), "report_name": rep, "files": files})
+                       keywords=[k.strip() for k in o.get("keywords", "").split(",") if k.strip()] or None, enrich_perm=int(o.get("enrich_perm", 3000)),
+                       fig_format=o.get("fig_format", "png"), offline_copy=bool(o.get("offline_report", False)))
+    from namagic.export import describe
+    names = sorted(f for f in os.listdir(OUT) if os.path.isfile(os.path.join(OUT, f)))
+    files = {f: open(os.path.join(OUT, f)).read() for f in names if f.endswith((".csv", ".json", ".txt"))}
+    htmls = {f: open(os.path.join(OUT, f)).read() for f in names if f.endswith(".html")}
+    zname = next(f for f in names if f.endswith(".zip"))
+    zip_b64 = base64.b64encode(open(os.path.join(OUT, zname), "rb").read()).decode()
+    rep = next(f for f in htmls if not f.endswith("_offline.html")); off = next((f for f in htmls if f.endswith("_offline.html")), None)
+    return json.dumps({"report": htmls[rep], "report_name": rep, "offline_report": htmls.get(off), "offline_name": off, "files": files,
+                       "file_info": {f: describe(f) for f in list(files) + [rep] + ([off] if off else [])}, "zip_b64": zip_b64, "zip_name": zname})

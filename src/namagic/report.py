@@ -1,9 +1,24 @@
 """One-file interactive HTML report (shareable; opens in any browser)."""
-import html, json, datetime
+import html, json, datetime, re
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from . import __version__
 from . import plots as P
+
+
+def _slug(title):
+    t = str(title)
+    m = re.match(r"Founder effects at chr (\S+) (\S+) cM", t)
+    if m: return f"founder_effects_chr{m.group(1)}_{m.group(2)}cM"
+    m = re.match(r"(chr\w+):(\d+)", t)
+    if m: return f"gene_track_{m.group(1)}_{m.group(2)}"
+    for pre, name in (("Genome scan", "genome_scan"), ("Founder contribution", "founder_contribution"), ("Founder-reconstruction", "reconstruction_confidence"),
+                      ("Marker / line", "marker_filtering"), ("Phenotypic variance", "variance_explained"), ("Pairwise interaction", "epistasis_heatmap"),
+                      ("Term enrichment", "term_enrichment"), ("Out-of-fold", "cross_validation")):
+        if t.startswith(pre): return name
+    g = re.sub(r"[^a-z0-9]+", "_", t.lower()).strip("_")
+    return (g[:40].rsplit("_", 1)[0] if len(g) > 40 else g) or "figure"
 
 
 def _tbl(df, floats=2):
@@ -12,11 +27,21 @@ def _tbl(df, floats=2):
 
 
 def build_report(pop, trait, scans, qtl, stability=None, cv=None, effects=None, params=None, out="report.html",
-                 offline=False, benchmark_note=None, pve=None, epi=None, qpairs=None, ann_res=None):
+                 offline=False, benchmark_note=None, pve=None, epi=None, qpairs=None, ann_res=None,
+                 fig_format="png", fig_scale=3, figures_dir=None):
     figs, first = [], [True]
+    used = set()
     def add(fig, caption=""):
         if fig is None: return
-        h = fig.to_html(full_html=False, include_plotlyjs=("cdn" if not offline else True) if first[0] else False)
+        title = (fig.layout.title.text or "figure") if fig.layout.title else "figure"
+        slug = _slug(title)
+        while slug in used: slug += "_2"
+        used.add(slug)
+        cfg = {"displaylogo": False, "responsive": True, "toImageButtonOptions": {"format": fig_format, "scale": fig_scale, "filename": f"namagic_{trait}_{slug}"}}
+        if figures_dir:
+            Path(figures_dir).mkdir(parents=True, exist_ok=True)
+            fig.write_html(str(Path(figures_dir) / f"{trait}_{slug}.html"), include_plotlyjs="cdn", config=cfg)
+        h = fig.to_html(full_html=False, config=cfg, include_plotlyjs=("cdn" if not offline else True) if first[0] else False)
         first[0] = False
         figs.append(f"<div class='fig'>{h}<p class='cap'>{caption}</p></div>")
     parts = []

@@ -21,7 +21,8 @@ def _add_mb(df, pop):
 
 def run_analysis(pop, trait, out_dir, methods=("hk-founder", "hk-snp"), nperm=1000, n_sub=100, n_null=10, n_sub_null=20,
                  cv=False, cv_repeats=2, covar_cols=None, seed=1, log=print, offline=False, epistasis=False, grid_cM=10.0,
-                 annotation=None, ann_interval="lod", ann_pad_kb=0.0, keywords=None, enrich_perm=5000, enrich_namespaces=None):
+                 annotation=None, ann_interval="lod", ann_pad_kb=0.0, keywords=None, enrich_perm=5000, enrich_namespaces=None,
+                 fig_format="png", fig_scale=3, offline_copy=False, save_figures=True):
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     if covar_cols is None: covar_cols = list(pop.covar.columns) if pop.covar is not None else []
     covar_cols = covar_cols or None
@@ -84,9 +85,19 @@ def run_analysis(pop, trait, out_dir, methods=("hk-founder", "hk-snp"), nperm=10
         cvdf.to_csv(out / f"cv_{trait}.csv", index=False)
     note = (f"{len(blocks)} co-segregation blocks over {pop.m} markers (median {blocks.markers.median():.0f} markers/block)."
             " Peak resolution is limited by recombination in this population, not by marker density.")
-    rep = build_report(pop, trait, results, qtl, stab, cvdf, effects,
-                       params={"methods": methods, "nperm": nperm, "n_sub": n_sub, "n_null": n_null, "covariates": covar_cols,
-                               "seed": seed, "population": pop.summary(), "n_used": results[primary].n}, 
-                       out=str(out / f"report_{trait}.html"), offline=offline, benchmark_note=note, pve=pvet, epi=epi, qpairs=qpairs, ann_res=ann_res)
+    rpt = dict(params={"methods": methods, "nperm": nperm, "n_sub": n_sub, "n_null": n_null, "covariates": covar_cols,
+                       "seed": seed, "population": pop.summary(), "n_used": results[primary].n},
+               benchmark_note=note, pve=pvet, epi=epi, qpairs=qpairs, ann_res=ann_res, fig_format=fig_format, fig_scale=fig_scale)
+    rep = build_report(pop, trait, results, qtl, stab, cvdf, effects, out=str(out / f"report_{trait}.html"), offline=offline,
+                       figures_dir=str(out / "figures") if save_figures else None, **rpt)
+    if offline_copy and not offline:
+        build_report(pop, trait, results, qtl, stab, cvdf, effects, out=str(out / f"report_{trait}_offline.html"), offline=True, **rpt)
+    from .export import qtl_summary, parameters, write_readme, make_zip
+    qtl_summary(trait, calls, primary, stab, pvet, results[primary].n).to_csv(out / f"qtl_summary_{trait}.csv", index=False)
+    import json as _json
+    settings = {"nperm": nperm, "n_sub": n_sub, "n_null": n_null, "n_sub_null": n_sub_null, "cv": bool(cv), "epistasis": bool(epistasis), "seed": seed,
+                "covariates": covar_cols, "annotation_interval": ann_interval if annotation is not None else None}
+    (out / f"parameters_{trait}.json").write_text(_json.dumps(parameters(pop, trait, methods, results, settings, None if annotation is None else annotation.summary()), indent=1, default=str))
+    write_readme(out, trait); zp = make_zip(out, trait)
     log(f"[{trait}] report: {rep}")
-    return {"results": results, "calls": calls, "stability": stab, "cv": cvdf, "report": rep}
+    return {"results": results, "calls": calls, "stability": stab, "cv": cvdf, "report": rep, "zip": str(zp)}

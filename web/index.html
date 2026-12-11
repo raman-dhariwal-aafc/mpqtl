@@ -70,6 +70,8 @@ gene annotation, and nested cross-validation against machine-learning baselines 
 <label class="i hide" id="l_common"><input id="a_common" type="checkbox"> also run common-parent vs donors contrast (1 df, ICIM-like; NAM)</label>
 <label class="i"><input id="a_epi" type="checkbox" checked> epistasis (pairwise scan + QTL×QTL)</label>
 <label class="i"><input id="a_cv" type="checkbox"> nested cross-validation (slow)</label>
+<label>Figure download (camera icon)<select id="a_figfmt"><option value="png">PNG (high resolution)</option><option value="svg">SVG (vector, for journals)</option><option value="jpeg">JPEG</option></select></label>
+<label class="i"><input id="a_offline" type="checkbox"> also create an offline, self-contained report (+5 MB)</label>
 <span id="a_cov"></span></div>
 <div class="row"><button id="b_run" disabled>Run analysis</button><button id="b_stop" class="s hide">Stop (restarts Python)</button><span id="timer" class="n"></span></div>
 <div class="row"><b>Gene annotation (optional)</b></div>
@@ -83,7 +85,12 @@ gene annotation, and nested cross-validation against machine-learning baselines 
 <pre id="log">Waiting for Python…</pre></section>
 
 <section id="s3" class="hide"><h2>3. Results</h2>
-<div class="row" id="dl"></div><iframe id="rep" title="report" sandbox="allow-scripts"></iframe></section>
+<div id="dlpanel">
+<div class="row"><button id="dl_zip">&#11015; Download everything (ZIP)</button><button id="dl_report" class="s">Report (interactive HTML)</button><button id="dl_offline" class="s hide">Report (offline, self-contained)</button><button id="dl_open" class="s">Open report in new tab (print to PDF)</button></div>
+<p class="n">The ZIP contains the report, all tables (CSV), every figure as interactive HTML, run parameters and a README explaining each file. To save a single figure as an image, use the <b>camera icon</b> in the figure's toolbar (format chosen under Analysis).</p>
+<details open><summary>Tables (CSV, UTF-8; open in Excel, R or Python)</summary><table id="dl_tbl"></table></details>
+</div>
+<iframe id="rep" title="report" sandbox="allow-scripts allow-downloads allow-popups"></iframe></section>
 <p class="n" id="foot">Namagic beta</p>
 </main>
 <script>
@@ -139,13 +146,28 @@ function showInfo(i) {
   $("l_annsim").classList.toggle("hide", document.querySelector('input[name=src]:checked').value !== "demo"); sync();
 }
 function applyPreset() { const p = PRESETS[$("a_preset").value]; $("a_nperm").value = p[0]; $("a_nsub").value = p[1]; $("a_nnull").value = p[2]; $("a_epi").checked = p[3]; }
-function download(name, text, type) {
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: type || "text/csv" })); a.download = name; a.textContent = name; a.className = "n"; return a;
+function saveBlob(name, blob) {
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = name; a.style.display = "none"; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 5000);
 }
+const saveText = (name, text, type) => saveBlob(name, new Blob([text], { type: type || "text/csv;charset=utf-8" }));
+function b64Blob(b64, type) { const bin = atob(b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); return new Blob([u8], { type: type || "application/zip" }); }
+function btn(label, fn, cls) { const b = document.createElement("button"); b.textContent = label; if (cls) b.className = cls; b.onclick = fn; return b; }
+function fileTable(tbl, files, info, header) {
+  tbl.innerHTML = ""; const hr = tbl.insertRow(); hr.innerHTML = "<th>File</th><th>What it contains</th><th></th>";
+  for (const [n, t] of Object.entries(files)) {
+    const r = tbl.insertRow(); r.insertCell().textContent = n; r.insertCell().textContent = (info && info[n]) || ""; r.insertCell().append(btn("Download", () => saveText(n, t, /\.json$/.test(n) ? "application/json" : /\.txt$/.test(n) ? "text/plain" : "text/csv;charset=utf-8"), "s"));
+  }
+}
+let lastResults = null;
 function showResults(r) {
-  $("s3").classList.remove("hide"); $("rep").srcdoc = r.report;
-  const dl = $("dl"); dl.innerHTML = ""; dl.append(download(r.report_name, r.report, "text/html"));
-  for (const [n, t] of Object.entries(r.files)) dl.append(download(n, t));
+  lastResults = r; $("s3").classList.remove("hide"); $("rep").srcdoc = r.report;
+  $("dl_zip").onclick = () => saveBlob(r.zip_name, b64Blob(r.zip_b64));
+  $("dl_report").onclick = () => saveText(r.report_name, r.report, "text/html;charset=utf-8");
+  $("dl_offline").classList.toggle("hide", !r.offline_report); $("dl_offline").onclick = () => saveText(r.offline_name, r.offline_report, "text/html;charset=utf-8");
+  $("dl_open").onclick = () => { const u = URL.createObjectURL(new Blob([r.report], { type: "text/html" })); window.open(u, "_blank"); setTimeout(() => URL.revokeObjectURL(u), 60000); };
+  fileTable($("dl_tbl"), r.files, r.file_info);
   $("s3").scrollIntoView({ behavior: "smooth" });
 }
 
@@ -172,8 +194,8 @@ $("b_upload").onclick = () => guarded("Importing data and reconstructing founder
 });
 $("b_conv").onclick = () => guarded("Preparing A/B translation", async () => {
   const f = await call("export_converted", {}); const box = $("conv_links"); box.innerHTML = "";
-  for (const [n, t] of Object.entries(f)) { box.append(download(n, t)); box.append(" \u00b7 "); }
-  log("Translation ready: " + Object.keys(f).join(", "));
+  box.append(btn("\u2B07 Download all (ZIP)", () => saveBlob(f.zip_name, b64Blob(f.zip_b64)))); const tbl = document.createElement("table"); box.append(tbl); fileTable(tbl, f.files, f.file_info);
+  log("Translation ready: " + Object.keys(f.files).join(", "));
 });
 $("b_run").onclick = () => guarded("Running analysis", async () => {
   const methods = ["hk-founder"].concat($("a_snp").checked ? ["hk-snp"] : [], $("a_common").checked ? ["hk-common"] : []);
@@ -187,7 +209,7 @@ $("b_run").onclick = () => guarded("Running analysis", async () => {
     log("annotation: " + JSON.stringify(await call("load_annotation", {}, af))); annotate = true;
   }
   const r = await call("run", { annotate, ann_interval: $("ann_iv").value, ann_pad_kb: +$("ann_pad").value, keywords: $("ann_kw").value, enrich_perm: 3000, trait: $("a_trait").value, methods, nperm: +$("a_nperm").value, n_sub: +$("a_nsub").value, n_null: +$("a_nnull").value, n_sub_null: 6,
-    epistasis: $("a_epi").checked, cv: $("a_cv").checked, covar });
+    epistasis: $("a_epi").checked, cv: $("a_cv").checked, covar, fig_format: $("a_figfmt").value, offline_report: $("a_offline").checked });
   showResults(r); log("Done.");
 });
 $("b_stop").onclick = () => { worker.terminate(); busy = false; info = null; $("s2").classList.add("hide"); $("info").classList.add("hide"); clearInterval(tick); log("Stopped. Restarting Python; reload your data."); startWorker(); };
@@ -200,4 +222,6 @@ fetch("about.json").then((r) => r.json()).then((a) => {
   set("ab_cite", a.authors + " (" + a.year + "). " + a.name + ": " + a.tagline + " (version " + a.version + ", " + a.status + "). " + (a.doi ? "https://doi.org/" + a.doi : a.repository) + ". " + a.cite_note);
   set("foot", a.name + " " + a.version + " " + a.status);
 }).catch(() => {});
+fetch("wheels/manifest.json").then((r) => r.json()).then((m) => { const w = m.wheels.find((x) => x.startsWith("namagic-")); if (!w) return; const v = w.split("-")[1];
+  $("ab_ver").textContent = "v" + v; const f = $("foot"); f.textContent = f.textContent.replace(/\d+\.\d+\.\d+/, v); }).catch(() => {});
 </script></body></html>

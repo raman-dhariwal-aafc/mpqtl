@@ -332,3 +332,26 @@ def test_merge_family_files_roundtrip():
         q = from_parent_coded(os.path.join(m, "geno.csv"), j("map.csv"), j("pheno.csv"), os.path.join(m, "groups.csv"), os.path.join(m, "families.csv"))
     idx = [list(pop.markers.marker).index(x) for x in q.markers.marker]
     assert (q.probs.argmax(2) == pop.true_founder[:, idx]).mean() > 0.95
+
+
+def test_exports_zip_summary_parameters_and_figures():
+    import tempfile, zipfile, json, os
+    import pandas as pd
+    from namagic.pipeline import run_analysis
+    p = simulate("magic", n=200, seed=21, n_qtl=2, h2=0.7)
+    with tempfile.TemporaryDirectory() as d:
+        r = run_analysis(p, "y", d, methods=("hk-founder", "hk-common"), nperm=60, n_sub=3, n_null=0, n_sub_null=1, offline_copy=True, fig_format="svg", log=lambda m: None)
+        z = zipfile.ZipFile(r["zip"]); names = z.namelist()
+        root = "namagic_results_y/"
+        for need in ("README_results.txt", "parameters_y.json", "report_y.html", "report_y_offline.html", "tables/qtl_summary_y.csv", "tables/scan_y_hk-founder.csv"):
+            assert root + need in names, need
+        assert sum(n.startswith(root + "figures/") for n in names) >= 5
+        s = pd.read_csv(os.path.join(d, "qtl_summary_y.csv"))
+        for col in ("method", "chr", "marker", "position_cM", "LOD_conditional", "ci_1.5LOD_low_cM", "bayes95_high_cM", "resample_inclusion", "partial_PVE_combined"):
+            assert col in s.columns, col
+        assert set(s.method) <= {"hk-founder", "hk-common"} and s.partial_PVE_combined.notna().any()
+        par = json.load(open(os.path.join(d, "parameters_y.json")))
+        assert par["software"] == "Namagic" and "permutation_thresholds_LOD" in par
+        assert os.path.getsize(os.path.join(d, "report_y_offline.html")) > 3 * os.path.getsize(os.path.join(d, "report_y.html"))
+        assert '"format": "svg"' in open(os.path.join(d, "report_y.html")).read()
+        assert all(f.endswith(".html") and len(f) < 70 for f in os.listdir(os.path.join(d, "figures")))

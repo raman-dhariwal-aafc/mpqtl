@@ -3,11 +3,11 @@
 QTL mapping in NAM, MAGIC and related inbred multi-parent populations.
 
 Python package for QTL mapping in NAM, MAGIC and similar multi-parent populations. It was designed to avoid the problems of the
-dpGLAS it grew out of (selection leakage, no null distribution, unsupported "fine mapping", no baselines, a "spatial"
+dpGLAS preprint it grew out of (selection leakage, no null distribution, unsupported "fine mapping", no baselines, a "spatial"
 CNN over SHAP-ordered markers). Pure numpy / scipy / pandas / scikit-learn / plotly, so the same package runs as a CLI, a Python library and,
 through Pyodide, in the browser with no install (see `web/`).
 
-**Status: v0.5 beta.** Validated on simulations and on one real MAGIC panel (ArabMAGIC, 19 founders). Not yet compared with R/qtl2,
+**Status: v0.4 beta.** Validated on simulations and on one real MAGIC panel (ArabMAGIC, 19 founders). Not yet compared with R/qtl2,
 mppR or TASSEL on the same data. 18 tests.
 
 ## Install and run

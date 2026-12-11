@@ -1,4 +1,9 @@
 # Changelog
+## 0.5.1 (beta)
+* **Downloads fixed and extended.** Web results area has a prominent *Download everything (ZIP)* button, report buttons (interactive, offline self-contained, open in new tab for printing to PDF) and a table of every CSV with a description and its own Download button. The report frame now allows downloads, so the figure toolbar's camera icon works (format PNG/SVG/JPEG selectable).
+* New reusable outputs for every run: consolidated `qtl_summary_<trait>.csv`, `parameters_<trait>.json`, `README_results.txt`, one interactive HTML per figure, optional offline report; also written by the command line (`--fig-format`, `--offline-report`) and bundled in `namagic_results_<trait>.zip`.
+* A/B translation files (data import) also download as a ZIP.
+* Page version now read from the installed wheel (no manual edit of `about.json` needed).
 ## 0.5.0 (beta)
 * Input: robust raw-call translation to A/B (A = first founder / common parent) for A/C/G/T, two-letter, symbolic and numeric calls, with an allele map and QC flags; `namagic convert` and per-family A/B export.
 * Input: ICIM-style parent-coded NAM import (`--parent-coded`, families table) with per-family haplotype models; `merge-ab` to combine per-family files; `example` to write template files.
